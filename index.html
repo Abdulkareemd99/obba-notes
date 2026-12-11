@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OBBA notes</title>
 <meta name="claude:search" content="A high contrast reading copy of organized orthopedic exam study notes, grouped by subspecialty: shoulder and elbow, knee and sports, foot and ankle, pediatrics, spine and hand. Bold colored headings, yellow highlighted cutoffs, inline suggested corrections and a clickable table of contents. Like a printed revision booklet.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: clinical revision booklet, high contrast, fast to skim
    IDEA: a printed exam review book with colored thumb tabs per subspecialty
@@ -316,6 +316,45 @@ html.dark .top{background:#f4f4f4!important;color:#000!important}
  .tw{border-radius:12px}
 }
 @media(min-width:1100px){.wrap{grid-template-columns:290px minmax(0,1fr)!important}details.toc{top:12px!important;max-height:calc(100vh - 24px)!important}}
+
+/* ===== upgrade 3–9 ===== */
+h1,.sec h2,.sec h3,.sec h4,.qvh,.toch,.cover b{font-family:Manrope,Inter,system-ui,sans-serif}
+h1{font-weight:800}.sec h2{font-weight:800}
+/* sepia */
+html.sepia{color-scheme:light;--soft:#f3ead6;--card:#fbf6e9;--hair:#e4d6b6;--ink:#3a2e1d;--mut:#6d5a3d;--line:#cdb98f;--purple:#5b2a8c;--green:#2f6b2f;--orange:#9a4a12;--pink:#9c2357;--red:#a3261d;--teal:#1f6158;--grey:#6d5a3d}
+html.sepia,html.sepia body{background:#f3ead6!important;color:#3a2e1d}
+html.sepia mark{background:#f6d860}
+html.sepia .tools input#q:focus{border-color:#3a2e1d}
+html.sepia .logo{background:#3a2e1d;color:#f6d860}
+html.sepia .fab,html.sepia .top{background:#3a2e1d!important;color:#fbf6e9!important}
+html.sepia th{color:#fff}
+/* 7 icons */
+.sec h2{display:flex;align-items:center;gap:12px}
+.sico{flex:none;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.sico svg{width:26px;height:26px}
+/* 4 cover card */
+.cover{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:4px 0 6px;color:var(--mut);font-size:14px}
+.cover span{display:inline-flex;align-items:center;gap:6px}
+.cover b{color:var(--ink);font-size:16px}
+.cont{margin-left:auto;border:0;border-radius:999px;background:var(--c);color:#fff;font:700 14px Inter,system-ui,sans-serif;padding:9px 16px;min-height:40px;cursor:pointer;transition:transform .15s ease,filter .2s ease}
+.cont:hover{filter:brightness(1.1)}.cont:active{transform:scale(.96)}
+html.dark .cont{color:#000}
+details.topic.flash{animation:flash 1.4s ease}
+@keyframes flash{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 60%,transparent)}40%{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 35%,transparent)}100%{box-shadow:var(--shadow-h)}}
+/* 5 badges */
+.badges{display:inline-flex;gap:6px;flex-wrap:wrap;margin-left:auto;padding-left:8px}
+.bdg{font:600 12px Inter,system-ui,sans-serif;padding:3px 8px;border-radius:999px;background:var(--soft);color:var(--mut);border:1px solid var(--hair);white-space:nowrap}
+.bdg.c{color:var(--red)}
+@media(max-width:600px){.badges{display:none}}
+/* 6 ring */
+.ov{display:none!important}
+.ring{--p:0;flex:none;position:relative;width:46px;height:46px;border-radius:50%;background:conic-gradient(#00a843 calc(var(--p)*1%),var(--hair) 0);display:flex;align-items:center;justify-content:center;transition:--p .6s ease}
+.ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--card)}
+.ring span{position:relative;font:800 12px Inter,system-ui,sans-serif;color:var(--ink)}
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+/* 8 reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
 </style></head><body>
 <div class="wrap">
 <header><div class="brand"><span class="logo" aria-hidden="true">OB</span><div><h1>OBBA notes</h1><p class="sub">Orthopaedic board review · organized by subspecialty</p></div></div></header>
@@ -678,10 +717,11 @@ q.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(run,250);});
 if(location.hash)openTo(decodeURIComponent(location.hash.slice(1)));
 }</script><script>{
 const b=document.getElementById('mode'),r=document.documentElement;
-const set=d=>{r.classList.toggle('dark',d);b.textContent=d?'☀️ Light mode':'🌙 Dark mode';b.setAttribute('aria-pressed',d);try{localStorage.setItem('obba-mode',d?'dark':'light')}catch(e){}};
+const M=['light','sepia','dark'],L={light:'☀️ Light',sepia:'📜 Sepia',dark:'🌙 Dark'};
+const set=m=>{if(!M.includes(m))m='light';r.classList.toggle('dark',m==='dark');r.classList.toggle('sepia',m==='sepia');b.textContent=L[m];b.title='Reading mode: '+m+' (tap to switch)';b.dataset.m=m;try{localStorage.setItem('obba-mode',m)}catch(e){}};
 let saved=null;try{saved=localStorage.getItem('obba-mode')}catch(e){}
-set(saved==='dark');
-b.addEventListener('click',()=>set(!r.classList.contains('dark')));
+set(saved||'light');
+b.addEventListener('click',()=>set(M[(M.indexOf(b.dataset.m)+1)%3]));
 }</script><script>{
 for(const t of document.querySelectorAll('table.stack')){const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());
  for(const r of t.querySelectorAll('tbody tr')){let i=0;for(const c of r.cells){c.dataset.l=h[i]||'';i+=c.colSpan||1;}}}
@@ -823,4 +863,37 @@ const sync=()=>{if(mq.matches){toc.open=true;}else{closeS();}};sync();mq.addEven
 const links=new Map();toc.querySelectorAll('.tocsec li a').forEach(a=>links.set(decodeURIComponent(a.getAttribute('href').slice(1)),a));
 const heads=[...document.querySelectorAll('main h3[id]')].filter(h=>links.has(h.id));let curA=null;
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){const a=links.get(e.target.id);if(a&&a!==curA){curA&&curA.classList.remove('cur');a.classList.add('cur');curA=a;if(!mq.matches){const r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();if(r.top<t.top+40||r.bottom>t.bottom-20)a.scrollIntoView({block:'nearest'});}}}}},{rootMargin:'-15% 0px -75% 0px'});heads.forEach(h=>io.observe(h));}
+}</script><script>{
+const IC={
+purple:'<path d="M6 21v-5a4 4 0 0 1 4-4h3l4-7"/><circle cx="13" cy="12" r="1.6"/><path d="M17 5l2-2"/>',
+green:'<path d="M9 2v8l-1.5 2.5L9 15v7"/><path d="M15 2v8l1.5 2.5L15 15v7"/><path d="M8 12.5h8"/>',
+orange:'<path d="M8 2v11c0 4.5 2.5 8 7.5 8H19a2 2 0 0 0 0-4h-2.5L13 13.5V2"/>',
+pink:'<circle cx="12" cy="5" r="2.6"/><path d="M12 8v7"/><path d="M7 11l5-2 5 2"/><path d="M9 21l3-6 3 6"/>',
+red:'<rect x="9" y="2" width="6" height="3.5" rx="1.4"/><rect x="9" y="7.2" width="6" height="3.5" rx="1.4"/><rect x="9" y="12.4" width="6" height="3.5" rx="1.4"/><rect x="9" y="17.6" width="6" height="3.5" rx="1.4"/>',
+teal:'<path d="M7 13V6.5a1.5 1.5 0 0 1 3 0V12"/><path d="M10 11V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M13 11V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M16 12V8.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-.5A6.5 6.5 0 0 1 6 17.5L4 14a1.6 1.6 0 0 1 2.7-1.7L7 13"/>'};
+const secs=[...document.querySelectorAll('section.sec')];
+for(const s of secs){const col=(s.className.match(/s-(\w+)/)||[])[1];const h=s.querySelector('h2');
+ if(IC[col]&&h){const i=document.createElement('span');i.className='sico';i.setAttribute('aria-hidden','true');i.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+IC[col]+'</svg>';h.prepend(i);}
+ const ts=[...s.querySelectorAll('details.topic')];if(!ts.length||/suggested-corrections/.test(s.id))continue;
+ const nI=s.querySelectorAll('.nimg').length,nV=s.querySelectorAll('.nvid').length,nC=s.querySelectorAll('em.cor').length;
+ const c=document.createElement('div');c.className='cover';
+ c.innerHTML='<span><b>'+ts.length+'</b> topics</span>'+(nI?'<span>🖼 <b>'+nI+'</b> images</span>':'')+(nV?'<span>▶ <b>'+nV+'</b> videos</span>':'')+(nC?'<span>✎ <b>'+nC+'</b> corrections</span>':'')+'<button type="button" class="cont">Continue ▸</button>';
+ const sp=s.querySelector('.sp');(sp||h).after(c);
+ c.querySelector('.cont').addEventListener('click',()=>{const t=ts.find(x=>!x.classList.contains('done'))||ts[0];t.open=true;t.scrollIntoView({block:'start',behavior:'smooth'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');});
+ const upd=()=>{const left=ts.filter(x=>!x.classList.contains('done')).length;c.querySelector('.cont').textContent=left?(left===ts.length?'Start ▸':'Continue ▸'):'Review ▸';};
+ upd();new MutationObserver(upd).observe(s,{attributes:true,subtree:true,attributeFilter:['class']});}
+/* badges */
+for(const t of document.querySelectorAll('details.topic')){const sm=t.querySelector('summary');const nI=t.querySelectorAll('.nimg').length,nV=t.querySelectorAll('.nvid').length,nC=t.querySelectorAll('em.cor').length;
+ if(!(nI||nV||nC))continue;const b=document.createElement('span');b.className='badges';
+ b.innerHTML=(nI?'<span class="bdg">🖼 '+nI+'</span>':'')+(nV?'<span class="bdg">▶ '+nV+'</span>':'')+(nC?'<span class="bdg c">✎ '+nC+'</span>':'');sm.append(b);}
+/* ring */
+const ov=document.querySelector('.ov .pct');if(ov){const r=document.createElement('div');r.className='ring';r.innerHTML='<span>0%</span>';r.setAttribute('role','img');
+ const tools=document.querySelector('.tools');tools.insertBefore(r,document.getElementById('mode'));
+ const up=()=>{const m=(ov.textContent||'').match(/(\d+)%\s*\((\d+)\/(\d+)\)/);if(!m)return;r.style.setProperty('--p',m[1]);r.querySelector('span').textContent=m[1]+'%';r.title='Read '+m[2]+' of '+m[3]+' topics';r.setAttribute('aria-label',r.title);};
+ up();new MutationObserver(up).observe(ov,{childList:true,characterData:true,subtree:true});}
+/* reveal */
+if('IntersectionObserver' in window){const els=[...document.querySelectorAll('section.sec, details.topic')];const vh=innerHeight;
+ const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}},{rootMargin:'0px 0px -5% 0px'});
+ for(const el of els){if(el.getBoundingClientRect().top<vh)continue;el.classList.add('rv');io.observe(el);}
+ addEventListener('hashchange',()=>els.forEach(e=>e.classList.add('in')));document.getElementById('q')&&document.getElementById('q').addEventListener('input',()=>els.forEach(e=>e.classList.add('in')));}
 }</script></body></html>
