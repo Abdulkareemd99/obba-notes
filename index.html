@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OBBA notes</title>
 <meta name="claude:search" content="A high contrast reading copy of organized orthopedic exam study notes, grouped by subspecialty: shoulder and elbow, knee and sports, foot and ankle, pediatrics, spine and hand. Bold colored headings, yellow highlighted cutoffs, inline suggested corrections and a clickable table of contents. Like a printed revision booklet.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: clinical revision booklet, high contrast, fast to skim
    IDEA: a printed exam review book with colored thumb tabs per subspecialty
@@ -221,9 +221,104 @@ details.qvd[open]>summary::after{content:"Hide"}
 html.dark details.qvd>summary::after{color:#000}
 details.qvd>summary .qvh{margin:0}
 .qvb{overflow:hidden}
+
+/* ===== modern theme ===== */
+:root{--radius:16px;--soft:#f5f6f8;--card:#ffffff;--shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.06);--shadow-h:0 2px 4px rgba(16,24,40,.08),0 10px 28px rgba(16,24,40,.10);--hair:#e4e7ec}
+html.dark{--soft:#16171c;--card:#1b1c22;--hair:#2c2e36;--shadow:0 1px 2px rgba(0,0,0,.4);--shadow-h:0 6px 24px rgba(0,0,0,.5)}
+html,body{background:var(--soft)!important}
+html.dark,html.dark body{background:#0e0f12!important}
+body{font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+.wrap{max-width:1280px}
+header{border:0;padding:clamp(20px,4vw,40px) 0 8px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{flex:none;width:52px;height:52px;border-radius:14px;background:#000;color:#ffe600;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;letter-spacing:-.02em;box-shadow:var(--shadow)}
+html.dark .logo{background:#ffe600;color:#000}
+h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.03em;margin:0}
+.sub{margin:2px 0 0;color:var(--mut);font-size:15px}
+/* toolbar as glass app bar */
+.tools{border:0!important;border-radius:var(--radius);background:color-mix(in srgb,var(--card) 82%,transparent)!important;-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);box-shadow:var(--shadow);padding:12px!important;margin-top:16px!important;top:10px!important}
+html.dark .tools{background:color-mix(in srgb,#1b1c22 85%,transparent)!important}
+.tools input#q{border:1.5px solid var(--hair);border-radius:12px;background:var(--soft);padding-left:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23667085' stroke-width='2.2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:13px center;transition:border-color .2s ease,box-shadow .2s ease,background-color .35s ease}
+.tools input#q:focus{outline:0;border-color:#000;box-shadow:0 0 0 4px rgba(255,230,0,.55)}
+html.dark .tools input#q{border-color:var(--hair);background-color:#0e0f12}
+html.dark .tools input#q:focus{border-color:#ffe600}
+.tools button{border-radius:12px!important;border:1.5px solid var(--hair)!important;background:var(--card)!important;color:var(--ink)!important;font-weight:600!important;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.tools button:hover{filter:none!important;border-color:var(--ink)!important}
+.ov{margin-top:2px}.ov b{font-weight:600;color:var(--mut)}
+.bar{height:10px!important;border:0!important;background:var(--hair)!important}
+.bar i{border-radius:999px;background:linear-gradient(90deg,#00a843,#3ddc84)!important}
+.sp .bar i{background:var(--c)!important}
+.sy{color:var(--mut)}.sy input{border:1.5px solid var(--hair)!important;border-radius:10px!important;background:var(--soft)!important}
+/* sections */
+.sec{border-top:0!important;margin-top:28px;background:var(--card);border-radius:22px;padding:6px clamp(14px,3vw,28px) 14px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.sec::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--c)}
+.sec h2{margin-top:22px!important;letter-spacing:-.025em}
+.sec>h3{margin-top:26px;border-left:0!important;padding:6px 12px!important;display:inline-block;border-radius:10px;background:color-mix(in srgb,var(--c) 12%,transparent)}
+.sp{background:var(--soft);border-radius:14px;padding:6px 12px;margin:8px 0 14px!important}
+/* topic cards */
+details.topic{border:1.5px solid var(--hair)!important;border-radius:var(--radius);background:var(--card);margin:10px 0;box-shadow:0 1px 2px rgba(16,24,40,.04);transition:box-shadow .3s ease,border-color .3s ease,transform .3s ease}
+details.topic>summary{margin:0!important;padding:4px 14px!important;border-radius:var(--radius);box-shadow:none!important}
+details.topic>summary h3,details.topic>summary h4{margin:14px 0!important;border-left:0!important;padding-left:0!important;font-size:18px;letter-spacing:-.015em}
+details.topic>summary::before{margin-top:0!important;border-radius:9px!important;width:28px!important;height:28px!important}
+.rd{margin:0!important}
+details.topic>summary{align-items:center}
+@media(hover:hover){details.topic:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--hair))!important;box-shadow:var(--shadow-h);transform:translateY(-1px)}details.topic>summary:hover{background-color:color-mix(in srgb,var(--c) 7%,transparent)!important}}
+details.topic[open]{border-color:color-mix(in srgb,var(--c) 45%,var(--hair))!important;box-shadow:var(--shadow-h)}
+.tb{padding:0 16px 16px 18px!important}
+details.topic.done{background:color-mix(in srgb,#00a843 5%,var(--card))}
+/* content */
+mark{border-radius:5px;padding:1px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+em.cor{display:inline;background:var(--soft);border-radius:8px;padding:1px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tw{border-radius:14px;border:1.5px solid var(--hair);overflow:auto;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+table{border-collapse:separate!important;border-spacing:0}
+th,td{border:0!important;border-bottom:1px solid var(--hair)!important;padding:10px 12px!important}
+tbody tr:last-child td{border-bottom:0!important}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--soft) 70%,transparent)}
+.qv{border:1.5px solid color-mix(in srgb,var(--c) 40%,var(--hair))!important;border-radius:var(--radius)!important;background:color-mix(in srgb,var(--c) 5%,var(--card))!important}
+ol.flow li{border:1.5px solid var(--hair)!important;border-radius:12px!important;background:var(--card)}
+.nimg img{border:1.5px solid var(--hair)!important;border-radius:14px!important;box-shadow:var(--shadow)}
+.nvid{border:0!important;border-radius:14px!important;box-shadow:var(--shadow)}
+a{text-decoration-thickness:1.5px}
+/* contents: desktop sidebar */
+details.toc{border:0!important;background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:14px 16px!important}
+details.toc summary{font-size:13px;text-transform:none;color:var(--mut);font-weight:700}
+.tocsec ul{font-size:14px}.tocsec li{margin:2px 0}
+.tocsec li a{text-decoration:none;color:var(--ink);padding:3px 8px;border-radius:8px;display:block!important}
+.tocsec li a:hover{background:var(--soft);transform:none!important}
+.tocsec li a.cur{background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);font-weight:700}
+.toch{font-size:15px;padding:4px 8px;display:block!important;text-decoration:none}
+footer{border:0;text-align:center;font-size:13px}
+.top{box-shadow:var(--shadow-h);background:#000!important;color:#fff!important}
+html.dark .top{background:#f4f4f4!important;color:#000!important}
+/* mobile: contents as bottom sheet */
+.fab{display:none}
+@media(max-width:1099px){
+ details.toc{position:fixed;left:0;right:0;bottom:0;z-index:70;margin:0!important;border-radius:22px 22px 0 0;max-height:78vh;overflow:auto;padding:8px 18px calc(18px + env(safe-area-inset-bottom))!important;transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1);box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+ details.toc.sheet{transform:none}
+ details.toc>summary{position:sticky;top:-8px;background:var(--card);padding:12px 0 8px;display:flex;justify-content:center;font-size:15px;color:var(--ink)}
+ details.toc>summary::before{content:"";position:absolute;top:4px;left:50%;width:40px;height:5px;margin-left:-20px;border-radius:9px;background:var(--hair)}
+ .scrim{position:fixed;inset:0;z-index:65;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .3s ease}
+ .scrim.on{opacity:1;pointer-events:auto}
+ .fab{display:flex;position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;align-items:center;gap:8px;height:48px;padding:0 18px;border-radius:999px;border:0;background:#000;color:#fff;font:700 15px Inter,system-ui,sans-serif;box-shadow:var(--shadow-h);cursor:pointer}
+ html.dark .fab{background:#f4f4f4;color:#000}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ .logo{width:44px;height:44px;border-radius:12px;font-size:16px}
+ .sub{font-size:13px}
+ .tools{padding:10px!important;top:6px!important;border-radius:14px}
+ .sec{border-radius:18px;padding:4px 12px 10px;margin-top:20px}
+ details.topic>summary{padding:2px 10px!important}
+ details.topic>summary h3,details.topic>summary h4{font-size:16.5px;margin:12px 0!important}
+ .tb{padding:0 12px 14px 12px!important}
+ .stack tr{border:0!important;border-bottom:1px solid var(--hair)!important;padding:10px 12px}
+ .stack tr:first-child{border-top:0!important}
+ .tw{border-radius:12px}
+}
+@media(min-width:1100px){.wrap{grid-template-columns:290px minmax(0,1fr)!important}details.toc{top:12px!important;max-height:calc(100vh - 24px)!important}}
 </style></head><body>
 <div class="wrap">
-<header><h1>OBBA notes</h1></header>
+<header><div class="brand"><span class="logo" aria-hidden="true">OB</span><div><h1>OBBA notes</h1><p class="sub">Orthopaedic board review · organized by subspecialty</p></div></div></header>
 <details class="toc"><summary>Contents</summary><div class="tocgrid"><div class="tocsec s-purple"><a class="toch" href="#1-shoulder-elbow">1. Shoulder &amp; Elbow</a><ul><li><a href="#distal-biceps-rupture">Distal Biceps Rupture</a></li><li><a href="#shoulder-arthroplasty-tsa-rtsa-hemiarthroplasty">Shoulder Arthroplasty (TSA, rTSA, Hemiarthroplasty)</a></li><li><a href="#anterior-shoulder-instability">Anterior Shoulder Instability</a></li><li><a href="#posterior-shoulder-instability">Posterior Shoulder Instability</a></li><li><a href="#multidirectional-instability-mdi-and-inferior-laxity">Multidirectional Instability (MDI) and Inferior Laxity</a></li><li><a href="#glenohumeral-ligaments-rotator-interval-and-labral-variants">Glenohumeral Ligaments, Rotator Interval and Labral Variants</a></li><li><a href="#rotator-cuff-tears">Rotator Cuff Tears</a></li><li><a href="#shoulder-physical-exam">Shoulder Physical Exam</a></li><li><a href="#slap-tears-throwing-shoulder-and-gird">SLAP Tears, Throwing Shoulder and GIRD</a></li><li><a href="#adhesive-capsulitis-frozen-shoulder">Adhesive Capsulitis (Frozen Shoulder)</a></li><li><a href="#shoulder-nerve-disorders-and-scapular-winging">Shoulder Nerve Disorders and Scapular Winging</a></li><li><a href="#shoulder-arthroscopy-portals">Shoulder Arthroscopy Portals</a></li><li><a href="#acromioclavicular-ac-joint-injuries">Acromioclavicular (AC) Joint Injuries</a></li><li><a href="#little-leaguers-shoulder">Little Leaguer&#39;s Shoulder</a></li><li><a href="#elbow-medial-ulnar-collateral-ligament-mucl-and-the-throwing-elbow">Elbow: Medial Ulnar Collateral Ligament (MUCL) and the Throwing Elbow</a></li><li><a href="#elbow-lateral-instability-lucl-plri">Elbow: Lateral Instability (LUCL, PLRI)</a></li><li><a href="#lateral-epicondylitis-tennis-elbow">Lateral Epicondylitis (Tennis Elbow)</a></li><li><a href="#elbow-arthritis-and-stiffness">Elbow Arthritis and Stiffness</a></li><li><a href="#elbow-arthroscopy-portals">Elbow Arthroscopy Portals</a></li><li><a href="#total-elbow-arthroplasty-tea">Total Elbow Arthroplasty (TEA)</a></li></ul></div><div class="tocsec s-green"><a class="toch" href="#2-knee-sports">2. Knee &amp; Sports</a><ul><li><a href="#acl-anatomy-and-biomechanics">ACL: Anatomy and Biomechanics</a></li><li><a href="#acl-injury-and-diagnosis">ACL: Injury and Diagnosis</a></li><li><a href="#acl-reconstruction-repair-and-graft-failure">ACL: Reconstruction, Repair and Graft Failure</a></li><li><a href="#meniscal-tears">Meniscal Tears</a></li><li><a href="#patellofemoral-instability">Patellofemoral Instability</a></li><li><a href="#hip-arthroscopy-and-femoroacetabular-impingement-fai">Hip Arthroscopy and Femoroacetabular Impingement (FAI)</a></li></ul></div><div class="tocsec s-orange"><a class="toch" href="#3-foot-ankle">3. Foot &amp; Ankle</a><ul><li><a href="#hallux-valgus">Hallux Valgus</a></li><li><a href="#hallux-rigidus">Hallux Rigidus</a></li><li><a href="#bunionette-tailors-bunion">Bunionette (Tailor&#39;s Bunion)</a></li><li><a href="#lesser-toe-deformities-and-metatarsalgia">Lesser Toe Deformities and Metatarsalgia</a></li><li><a href="#tendon-balance-cavovarus-vs-flatfoot">Tendon Balance: Cavovarus vs Flatfoot</a></li><li><a href="#adult-acquired-flatfoot-posterior-tibial-tendon-insufficiency-ptti">Adult-Acquired Flatfoot / Posterior Tibial Tendon Insufficiency (PTTI)</a></li><li><a href="#gastrocnemius-tightness-silfverskiöld-test">Gastrocnemius Tightness (Silfverskiöld Test)</a></li><li><a href="#achilles-tendon-and-heel-pain">Achilles Tendon and Heel Pain</a></li><li><a href="#nerve-entrapment-of-the-foot-and-ankle">Nerve Entrapment of the Foot and Ankle</a></li><li><a href="#ankle-sprains-and-lateral-ligaments">Ankle Sprains and Lateral Ligaments</a></li><li><a href="#osteochondral-lesions-of-the-talus-olt">Osteochondral Lesions of the Talus (OLT)</a></li><li><a href="#ankle-arthroscopy-portals-and-nerves-at-risk">Ankle Arthroscopy Portals and Nerves at Risk</a></li><li><a href="#ankle-and-hallux-arthrodesis-total-ankle-arthroplasty">Ankle and Hallux Arthrodesis, Total Ankle Arthroplasty</a></li><li><a href="#diabetic-foot-and-charcot-arthropathy">Diabetic Foot and Charcot Arthropathy</a></li><li><a href="#foot-infections">Foot Infections</a></li><li><a href="#orthoses-and-shoes">Orthoses and Shoes</a></li></ul></div><div class="tocsec s-pink"><a class="toch" href="#4-pediatrics">4. Pediatrics</a><ul><li><a href="#4a-pediatric-trauma">4A. Pediatric Trauma</a></li><li><a href="#4b-pediatric-infections">4B. Pediatric Infections</a></li><li><a href="#4c-pediatric-hip">4C. Pediatric Hip</a></li><li><a href="#4d-pediatric-lower-limb-alignment">4D. Pediatric Lower Limb Alignment</a></li><li><a href="#4e-pediatric-upper-limb-and-shoulder-girdle">4E. Pediatric Upper Limb and Shoulder Girdle</a></li><li><a href="#4f-pediatric-foot">4F. Pediatric Foot</a></li><li><a href="#4g-neuromuscular-disorders">4G. Neuromuscular Disorders</a></li><li><a href="#4h-skeletal-dysplasias-and-syndromes">4H. Skeletal Dysplasias and Syndromes</a></li></ul></div><div class="tocsec s-red"><a class="toch" href="#5-spine">5. Spine</a><ul><li><a href="#spinal-anatomy-pedicle-diameter">Spinal Anatomy: Pedicle Diameter</a></li><li><a href="#pyogenic-vertebral-osteomyelitis-and-discitis">Pyogenic Vertebral Osteomyelitis and Discitis</a></li><li><a href="#spinal-epidural-abscess">Spinal Epidural Abscess</a></li><li><a href="#spinal-tuberculosis-potts-disease">Spinal Tuberculosis (Pott&#39;s Disease)</a></li><li><a href="#cervical-degenerative-disorders-cervical-spondylosis">Cervical Degenerative Disorders: Cervical Spondylosis</a></li><li><a href="#cervical-radiculopathy">Cervical Radiculopathy</a></li><li><a href="#cervical-myelopathy">Cervical Myelopathy</a></li><li><a href="#lumbar-disc-herniation">Lumbar Disc Herniation</a></li><li><a href="#lumbar-spinal-stenosis">Lumbar Spinal Stenosis</a></li><li><a href="#spondylolisthesis">Spondylolisthesis</a></li><li><a href="#ankylosing-spondylitis-as">Ankylosing Spondylitis (AS)</a></li><li><a href="#diffuse-idiopathic-skeletal-hyperostosis-dish">Diffuse Idiopathic Skeletal Hyperostosis (DISH)</a></li><li><a href="#ossification-of-the-posterior-longitudinal-ligament-opll">Ossification of the Posterior Longitudinal Ligament (OPLL)</a></li><li><a href="#cervical-spine-immobilization">Cervical Spine Immobilization</a></li><li><a href="#adolescent-idiopathic-scoliosis-ais">Adolescent Idiopathic Scoliosis (AIS)</a></li><li><a href="#juvenile-idiopathic-scoliosis-49-years">Juvenile Idiopathic Scoliosis (4–9 years)</a></li><li><a href="#infantile-idiopathic-scoliosis-younger-than-3">Infantile Idiopathic Scoliosis (younger than 3)</a></li><li><a href="#congenital-scoliosis">Congenital Scoliosis</a></li><li><a href="#neuromuscular-scoliosis">Neuromuscular Scoliosis</a></li><li><a href="#scheuermanns-kyphosis">Scheuermann&#39;s Kyphosis</a></li></ul></div><div class="tocsec s-teal"><a class="toch" href="#6-hand">6. Hand</a><ul><li><a href="#hand-neuropathies-carpal-tunnel-syndrome">Hand Neuropathies: Carpal Tunnel Syndrome</a></li><li><a href="#pronator-syndrome">Pronator Syndrome</a></li><li><a href="#cubital-tunnel-syndrome">Cubital Tunnel Syndrome</a></li><li><a href="#ulnar-tunnel-syndrome-guyons-canal">Ulnar Tunnel Syndrome (Guyon&#39;s Canal)</a></li><li><a href="#radial-nerve-compression">Radial Nerve Compression</a></li><li><a href="#congenital-hand-and-arm-differences">Congenital Hand and Arm Differences</a></li></ul></div><div class="tocsec s-grey"><a class="toch" href="#suggested-corrections-medical-notes">Suggested Corrections &amp; Medical Notes</a><ul><li><a href="#editing-notes-where-a-word-had-to-be-interpreted">Editing notes (where a word had to be interpreted)</a></li></ul></div></div></details>
 <div class="tools"><input id="q" type="search" placeholder="Search notes (e.g. Cobb, PIN, Pavlik)" aria-label="Search notes" autocomplete="off"><span id="cnt" aria-live="polite"></span><button id="mode" type="button" aria-pressed="false">🌙 Dark mode</button><button id="ex" type="button">Expand all</button><button id="co" type="button">Collapse all</button></div><main><section class="sec s-purple" id="sec-1-shoulder-elbow">
 <h2 id="1-shoulder-elbow"><span class="c-purple">1. Shoulder &amp; Elbow</span></h2>
@@ -713,4 +808,19 @@ for(const q of document.querySelectorAll('main div.qv')){const d=document.create
  sm.addEventListener('click',e=>{if(!b.animate)return;e.preventDefault();e.stopPropagation();if(d._a)d._a.cancel();
   if(!d.open){d.open=true;const H=b.scrollHeight;d._a=b.animate([{height:'0px',opacity:0},{height:H+'px',opacity:1}],{duration:Math.min(450,200+H/8),easing:'cubic-bezier(.2,.7,.2,1)'});d._a.onfinish=()=>d._a=null;}
   else{const H=b.scrollHeight;d._a=b.animate([{height:H+'px',opacity:1},{height:'0px',opacity:0}],{duration:300,easing:'ease-in'});d._a.onfinish=()=>{d.open=false;d._a=null;};}});}
+}</script><script>{
+const toc=document.querySelector('details.toc');const mq=matchMedia('(max-width:1099px)');
+const fab=document.createElement('button');fab.type='button';fab.className='fab';fab.innerHTML='☰ Contents';document.body.append(fab);
+const scrim=document.createElement('div');scrim.className='scrim';document.body.append(scrim);
+const openS=()=>{toc.open=true;toc.classList.add('sheet');scrim.classList.add('on');};
+const closeS=()=>{toc.classList.remove('sheet');scrim.classList.remove('on');};
+fab.addEventListener('click',openS);scrim.addEventListener('click',closeS);
+toc.querySelector('summary').addEventListener('click',e=>{if(mq.matches){e.preventDefault();closeS();}});
+toc.addEventListener('click',e=>{if(mq.matches&&e.target.closest('a'))closeS();});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeS();});
+const sync=()=>{if(mq.matches){toc.open=true;}else{closeS();}};sync();mq.addEventListener?mq.addEventListener('change',sync):mq.addListener(sync);
+/* scrollspy */
+const links=new Map();toc.querySelectorAll('.tocsec li a').forEach(a=>links.set(decodeURIComponent(a.getAttribute('href').slice(1)),a));
+const heads=[...document.querySelectorAll('main h3[id]')].filter(h=>links.has(h.id));let curA=null;
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){const a=links.get(e.target.id);if(a&&a!==curA){curA&&curA.classList.remove('cur');a.classList.add('cur');curA=a;if(!mq.matches){const r=a.getBoundingClientRect(),t=toc.getBoundingClientRect();if(r.top<t.top+40||r.bottom>t.bottom-20)a.scrollIntoView({block:'nearest'});}}}}},{rootMargin:'-15% 0px -75% 0px'});heads.forEach(h=>io.observe(h));}
 }</script></body></html>
