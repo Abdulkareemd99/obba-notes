@@ -166,11 +166,24 @@ details.topic[open]>summary::before{transform:rotate(180deg)}
 details.topic>summary h3,details.topic>summary h4{transition:opacity .3s ease,color .35s ease}
 .tools button{transition:transform .15s ease,background-color .35s ease,color .35s ease}
 .tools button:active{transform:scale(.96)}
-details.topic>summary:hover h3,details.topic>summary:hover h4{opacity:.8}
 .tb{overflow:hidden}
 mark.hit{animation:hitin .4s ease}
 @keyframes hitin{from{background:#fff;outline-color:transparent}to{}}
 .tocsec li a{transition:opacity .3s ease}
+
+/* hover effects */
+details.topic>summary{border-radius:10px;padding:0 10px;margin:0 -10px;transition:background-color .3s ease,box-shadow .3s ease}
+details.topic>summary h3,details.topic>summary h4{transition:transform .3s cubic-bezier(.2,.7,.2,1),opacity .3s ease,color .35s ease}
+details.topic>summary::before{transition:transform .3s cubic-bezier(.2,.7,.2,1),background-color .35s ease,box-shadow .3s ease}
+@media(hover:hover){
+ details.topic>summary:hover{background-color:color-mix(in srgb,var(--c) 12%,transparent);box-shadow:inset 4px 0 0 var(--c)}
+ details.topic>summary:hover h3,details.topic>summary:hover h4{transform:translateX(6px);opacity:1}
+ details.topic>summary:hover::before{transform:scale(1.15);box-shadow:0 2px 8px color-mix(in srgb,var(--c) 45%,transparent)}
+ details.topic[open]>summary:hover::before{transform:rotate(180deg) scale(1.15)}
+ .tocsec li a,.toch{display:inline-block;transition:transform .25s ease,color .25s ease}
+ .tocsec li a:hover,.toch:hover{transform:translateX(4px);color:var(--c)}
+ .tools button:hover{filter:brightness(1.25)}
+}
 </style></head><body>
 <div class="wrap">
 <header><h1>OBBA notes</h1></header>
