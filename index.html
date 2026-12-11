@@ -196,6 +196,14 @@ html.dark mark.uh{color:#000}
 #hlbar .x{background:#000;color:#fff}
 html.dark #hlbar{background:#f4f4f4}html.dark #hlbar button{border-color:#000}html.dark #hlbar .x{background:#f4f4f4;color:#000}
 .hlcount{font-size:14px;font-weight:700}
+
+/* inline images */
+.nimg{display:block;margin:8px 0 10px;max-width:100%;}
+.nimg img{display:block;max-width:100%;max-height:420px;width:auto;height:auto;border:2px solid var(--line);border-radius:10px;background:#fff;cursor:zoom-in;opacity:0;transition:opacity .4s ease,transform .25s ease}
+.nimg img.ok{opacity:1}
+@media(hover:hover){.nimg img:hover{transform:scale(1.01)}}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out;opacity:0;transition:opacity .25s ease}
+#lb.on{opacity:1}#lb img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}
 </style></head><body>
 <div class="wrap">
 <header><h1>OBBA notes</h1></header>
@@ -656,4 +664,17 @@ bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)
   S.put(id,[1,Date.now(),{id,t:cur.t,b:cur.b,s:cur.s,q:cur.q,c:b.dataset.c}]);getSelection().removeAllRanges();render();hide();}
  else if(cur.mode==='edit'){const v=S.st[cur.id];if(!v)return;if(b.classList.contains('x'))S.put(cur.id,[0,Date.now(),null]);else{v[2].c=b.dataset.c;S.put(cur.id,[1,Date.now(),v[2]]);}render();hide();}});
 addEventListener('scroll',()=>{if(cur&&cur.mode==='edit')hide();},{passive:true});
-}}</script></body></html>
+}}</script><script>{
+const isImg=a=>{const u=a.getAttribute('href')||'',t=(a.textContent||'').trim().toLowerCase();
+ if(!/^https?:/.test(u))return false;if(/youtu\.?be|researchgate\.net\/figure\/|www\.orthobullets\.com\//i.test(u))return false;
+ return /\.(jpe?g|png|gif|webp)(\?|$)/i.test(u)||/encrypted-tbn0\.gstatic\.com\/images|mediagallery|posterimage/i.test(u)||(/^(image|figure|x-ray|illustration)/.test(t)&&/\.(jpe?g|png)/i.test(u));};
+const lb=document.createElement('div');lb.id='lb';lb.innerHTML='<img alt="">';document.body.append(lb);
+const close=()=>{lb.classList.remove('on');setTimeout(()=>lb.style.display='none',250);};
+lb.addEventListener('click',close);addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+for(const a of document.querySelectorAll('main a[href]')){if(!isImg(a))continue;
+ const w=document.createElement('span');w.className='nimg';const im=document.createElement('img');im.loading='lazy';im.referrerPolicy='no-referrer';im.alt=(a.textContent||'image').trim();
+ im.addEventListener('load',()=>im.classList.add('ok'));im.addEventListener('error',()=>w.remove());
+ im.addEventListener('click',()=>{lb.querySelector('img').src=im.src;lb.style.display='flex';requestAnimationFrame(()=>lb.classList.add('on'));});
+ im.src=a.href;w.append(im);
+ const host=a.closest('p,li,td')||a.parentNode;host.append(w);}
+}</script></body></html>
