@@ -184,6 +184,18 @@ details.topic>summary::before{transition:transform .3s cubic-bezier(.2,.7,.2,1),
  .tocsec li a:hover,.toch:hover{transform:translateX(4px);color:var(--c)}
  .tools button:hover{filter:brightness(1.25)}
 }
+
+/* user highlights */
+mark.uh{color:inherit;padding:0 1px;border-radius:3px;cursor:pointer;transition:background-color .3s ease}
+mark.uh-green{background:#9ef0b0}mark.uh-pink{background:#ffb3d1}mark.uh-blue{background:#a8d8ff}mark.uh-orange{background:#ffcc8a}
+html.dark mark.uh{color:#000}
+#hlbar{position:fixed;z-index:50;display:none;gap:6px;align-items:center;padding:6px 8px;background:#000;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;transform:translateY(6px);transition:opacity .18s ease,transform .18s ease}
+#hlbar.on{opacity:1;transform:none}
+#hlbar button{width:32px;height:32px;border-radius:50%;border:2px solid #fff;cursor:pointer;padding:0;font:800 15px Inter,system-ui,sans-serif;transition:transform .15s ease}
+#hlbar button:hover{transform:scale(1.15)}
+#hlbar .x{background:#000;color:#fff}
+html.dark #hlbar{background:#f4f4f4}html.dark #hlbar button{border-color:#000}html.dark #hlbar .x{background:#f4f4f4;color:#000}
+.hlcount{font-size:14px;font-weight:700}
 </style></head><body>
 <div class="wrap">
 <header><h1>OBBA notes</h1></header>
@@ -577,7 +589,7 @@ const upd=()=>{let all=0,done=0;
  const p=all?Math.round(done*100/all):0;ov.querySelector('i').style.width=p+'%';ov.querySelector('.pct').textContent=p+'% ('+done+'/'+all+')';};
 let code=ls.get(SK)||'',pend={},tm=null,busy=false;
 const rpc=async(fn,body)=>{const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':AK,'Authorization':'Bearer '+AK,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return r.json();};
-const merge=r=>{let ch=false;for(const k in r){const v=r[k];if(Array.isArray(v)&&(!st[k]||+v[1]>=+st[k][1])){if(!st[k]||st[k][0]!==v[0]||st[k][1]!==v[1]){st[k]=v;ch=true;}}}if(ch){save();upd();}};
+const merge=r=>{let ch=false;for(const k in r){const v=r[k];if(Array.isArray(v)&&(!st[k]||+v[1]>=+st[k][1])){if(!st[k]||st[k][0]!==v[0]||st[k][1]!==v[1]){st[k]=v;ch=true;}}}if(ch){save();upd();if(window.OBBA&&OBBA.onMerge)OBBA.onMerge();}};
 const stamp=()=>new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
 const status=(t,ok)=>{syst.textContent=t;syst.dataset.ok=ok?'1':'0';};
 const push=async all=>{if(!code)return;const d=all?st:pend;pend={};if(!Object.keys(d).length)return;
@@ -595,6 +607,7 @@ for(const s of secs){const h=s.querySelector('h2');const sp=document.createEleme
  for(const t of s.querySelectorAll('details.topic')){const cb=document.createElement('input');cb.type='checkbox';cb.className='rd';cb.setAttribute('aria-label','Mark topic as read');t._cb=cb;
   t.querySelector('summary').prepend(cb);cb.addEventListener('click',e=>e.stopPropagation());
   cb.addEventListener('change',()=>{set(t.dataset.id,cb.checked);changed();});}}
+window.OBBA={st,put:(k,v)=>{st[k]=v;pend[k]=v;changed();},onMerge:null};
 upd();showConn();if(code)push(true);
 setInterval(pull,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull();});addEventListener('focus',pull);
 }</script><script>{
@@ -604,4 +617,43 @@ for(const d of document.querySelectorAll('details.topic')){const sm=d.querySelec
   if(d._a)d._a.cancel();
   if(!d.open){d.open=true;const h=b.scrollHeight;d._a=b.animate([{height:'0px',opacity:0},{height:h+'px',opacity:1}],{duration:Math.min(450,200+h/8),easing:'cubic-bezier(.2,.7,.2,1)'});d._a.onfinish=()=>{d._a=null;};}
   else{const h=b.scrollHeight;d._a=b.animate([{height:h+'px',opacity:1},{height:'0px',opacity:0}],{duration:Math.min(350,160+h/10),easing:'ease-in'});d._a.onfinish=()=>{d.open=false;d._a=null;};}});}
-}</script></body></html>
+}</script><script>{
+const S=window.OBBA;if(S){
+const COLORS=['green','pink','blue','orange'];
+const bar=document.createElement('div');bar.id='hlbar';bar.setAttribute('role','toolbar');
+bar.innerHTML=COLORS.map(c=>'<button type="button" data-c="'+c+'" class="uh-'+c+'" aria-label="Highlight '+c+'" style="background:var(--h-'+c+')"></button>').join('')+'<button type="button" class="x" aria-label="Remove highlight">✕</button>';
+document.body.append(bar);
+const hv={green:'#9ef0b0',pink:'#ffb3d1',blue:'#a8d8ff',orange:'#ffcc8a'};
+bar.querySelectorAll('[data-c]').forEach(b=>b.style.background=hv[b.dataset.c]);
+const blocksOf=t=>[...t.querySelectorAll('.tb p')];
+const textNodes=el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const a=[];while(w.nextNode())a.push(w.currentNode);return a;};
+const offsetIn=(block,node,off)=>{let n=0;for(const t of textNodes(block)){if(t===node)return n+off;n+=t.nodeValue.length;}
+ if(node.nodeType===1){const r=document.createRange();r.setStart(block,0);r.setEnd(node,off);return r.toString().length;}return -1;};
+const wrap=(block,start,end,cls,id)=>{let n=0;for(const t of textNodes(block)){const L=t.nodeValue.length,a=Math.max(start,n),b=Math.min(end,n+L);
+ if(a<b){let x=t;if(a>n)x=x.splitText(a-n);if(b<n+L)x.splitText(b-a);const m=document.createElement('mark');m.className='uh uh-'+cls;m.dataset.h=id;x.replaceWith(m);m.append(x);}n+=L;}};
+const unwrapAll=()=>{document.querySelectorAll('mark.uh').forEach(m=>{const p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);m.remove();p.normalize();});};
+const place=v=>{const t=document.querySelector('details.topic[data-id="'+CSS.escape(v.t)+'"]');if(!t)return;const bs=blocksOf(t);
+ let b=bs[v.b],st=v.s;if(!b||b.textContent.slice(v.s,v.s+v.q.length)!==v.q){b=null;for(const x of bs){const i=x.textContent.indexOf(v.q);if(i>=0){b=x;st=i;break;}}}
+ if(b)wrap(b,st,st+v.q.length,v.c,v.id);};
+const render=()=>{unwrapAll();const all=S.st;for(const k in all){if(k.startsWith('hl:')&&all[k][0]&&all[k][2]){try{place(all[k][2])}catch(e){}}}};
+S.onMerge=render;render();
+let cur=null;
+const hide=()=>{bar.classList.remove('on');setTimeout(()=>{if(!bar.classList.contains('on'))bar.style.display='none';},180);cur=null;};
+const show=(rect,mode)=>{bar.style.display='flex';bar.querySelector('.x').style.display=mode==='edit'?'':'none';bar.querySelectorAll('[data-c]').forEach(b=>b.style.display='');
+ const w=bar.offsetWidth||200;let x=rect.left+rect.width/2-w/2;x=Math.max(8,Math.min(x,innerWidth-w-8));let y=rect.top-50;if(y<8)y=rect.bottom+10;
+ bar.style.left=x+'px';bar.style.top=y+'px';requestAnimationFrame(()=>bar.classList.add('on'));};
+const check=()=>{const sel=getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount){if(cur&&cur.mode==='new')hide();return;}
+ const r=sel.getRangeAt(0);const sb=(r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentElement).closest('.tb p');
+ const eb=(r.endContainer.nodeType===1?r.endContainer:r.endContainer.parentElement).closest('.tb p');
+ if(!sb||sb!==eb){hide();return;}const s0=offsetIn(sb,r.startContainer,r.startOffset),e0=offsetIn(sb,r.endContainer,r.endOffset);
+ if(s0<0||e0<=s0)return;const t=sb.closest('details.topic');cur={mode:'new',block:sb,s:s0,e:e0,t:t.dataset.id,b:blocksOf(t).indexOf(sb),q:sb.textContent.slice(s0,e0)};show(r.getBoundingClientRect(),'new');};
+let tm=null;document.addEventListener('selectionchange',()=>{clearTimeout(tm);tm=setTimeout(check,250);});
+document.addEventListener('click',e=>{const m=e.target.closest('mark.uh');if(m&&getSelection().isCollapsed){cur={mode:'edit',id:m.dataset.h};show(m.getBoundingClientRect(),'edit');return;}
+ if(!e.target.closest('#hlbar')&&cur&&cur.mode==='edit')hide();});
+bar.addEventListener('mousedown',e=>e.preventDefault());
+bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)return;
+ if(cur.mode==='new'&&b.dataset.c){const id='hl:'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  S.put(id,[1,Date.now(),{id,t:cur.t,b:cur.b,s:cur.s,q:cur.q,c:b.dataset.c}]);getSelection().removeAllRanges();render();hide();}
+ else if(cur.mode==='edit'){const v=S.st[cur.id];if(!v)return;if(b.classList.contains('x'))S.put(cur.id,[0,Date.now(),null]);else{v[2].c=b.dataset.c;S.put(cur.id,[1,Date.now(),v[2]]);}render();hide();}});
+addEventListener('scroll',()=>{if(cur&&cur.mode==='edit')hide();},{passive:true});
+}}</script></body></html>
