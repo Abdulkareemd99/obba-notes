@@ -212,6 +212,15 @@ html.dark #hlbar{background:#f4f4f4}html.dark #hlbar button{border-color:#000}ht
 @media(hover:hover){.nvid:hover img{transform:scale(1.03);opacity:1}.nvid:hover::after{transform:scale(1.12)}}
 .nvid.playing::after{display:none}
 .nvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+/* collapsible quick views */
+details.qvd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:40px}
+details.qvd>summary::-webkit-details-marker{display:none}
+details.qvd>summary::after{content:"Show";margin-left:auto;flex:none;font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px;background:var(--c);color:#fff;transition:background-color .3s ease}
+details.qvd[open]>summary::after{content:"Hide"}
+html.dark details.qvd>summary::after{color:#000}
+details.qvd>summary .qvh{margin:0}
+.qvb{overflow:hidden}
 </style></head><body>
 <div class="wrap">
 <header><h1>OBBA notes</h1></header>
@@ -697,4 +706,11 @@ for(const a of document.querySelectorAll('main a[href]')){const v=yid(a.href);if
   f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='Video';w.classList.add('playing');w.append(f);};
  w.addEventListener('click',play);w.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play();}});
  (a.closest('p,li,td')||a.parentNode).append(w);}
+}</script><script>{
+for(const q of document.querySelectorAll('main div.qv')){const d=document.createElement('details');d.className='qv qvd';
+ const sm=document.createElement('summary');const h=q.querySelector('.qvh');sm.append(h);const b=document.createElement('div');b.className='qvb';
+ while(q.firstChild)b.append(q.firstChild);d.append(sm,b);q.replaceWith(d);
+ sm.addEventListener('click',e=>{if(!b.animate)return;e.preventDefault();e.stopPropagation();if(d._a)d._a.cancel();
+  if(!d.open){d.open=true;const H=b.scrollHeight;d._a=b.animate([{height:'0px',opacity:0},{height:H+'px',opacity:1}],{duration:Math.min(450,200+H/8),easing:'cubic-bezier(.2,.7,.2,1)'});d._a.onfinish=()=>d._a=null;}
+  else{const H=b.scrollHeight;d._a=b.animate([{height:H+'px',opacity:1},{height:'0px',opacity:0}],{duration:300,easing:'ease-in'});d._a.onfinish=()=>{d.open=false;d._a=null;};}});}
 }</script></body></html>
