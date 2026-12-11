@@ -153,6 +153,11 @@ details.topic.done>summary h3,details.topic.done>summary h4{opacity:.55;text-dec
 .tocsec li.read a::before{content:"✓ ";color:#00a843;font-weight:800}
 .toch .tp{font-weight:700;font-size:13px;margin-left:6px;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+.sy{display:flex;align-items:center;gap:8px;flex-basis:100%;flex-wrap:wrap;font-size:14px}
+.syst{font-weight:700}.syst[data-ok="1"]{color:#00a843}
+.sy input{flex:1 1 180px;font:15px Inter,system-ui,sans-serif;padding:6px 10px;border:2px solid var(--line);border-radius:8px;min-height:40px;background:var(--bg);color:var(--ink)}
+.sy button{min-height:40px!important;padding:6px 12px!important;font-size:14px!important}
 </style></head><body>
 <div class="wrap">
 <header><h1>OBBA notes (non-trauma), high contrast</h1>
@@ -526,25 +531,45 @@ for(const t of document.querySelectorAll('table.stack')){const h=[...t.querySele
 const toc=document.querySelector('details.toc'),mq=matchMedia('(min-width:1100px)');
 const fit=()=>{if(mq.matches)toc.open=true;};fit();mq.addEventListener?mq.addEventListener('change',fit):mq.addListener(fit);
 }</script><script>{
-const KEY='obba-read';let st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const SB='https://fmpbfczvkdmkissaeads.supabase.co',AK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZtcGJmY3p2a2Rta2lzc2FlYWRzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5OTQ4NzgsImV4cCI6MjExMjU3MDg3OH0.ZKAHdZtoL6MVOPRBlHP7ZeHVD52B5TJYJx5dpuUrxqQ';
+const KEY='obba-read2',SK='obba-sync';
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let st={};try{st=JSON.parse(ls.get(KEY)||'{}')||{}}catch(e){}
+try{const old=JSON.parse(ls.get('obba-read')||'{}');for(const k in old)if(!st[k])st[k]=[1,1];}catch(e){}
+const isOn=id=>!!(st[id]&&st[id][0]);
+const save=()=>ls.set(KEY,JSON.stringify(st));
 const secs=[...document.querySelectorAll('section.sec')].filter(s=>!/suggested-corrections/.test(s.id)&&s.querySelector('details.topic'));
 const tools=document.querySelector('.tools');
 const ov=document.createElement('div');ov.className='ov';ov.innerHTML='<b>Read overall</b><div class="bar"><i></i></div><span class="pct"></span>';tools.append(ov);
+const sy=document.createElement('div');sy.className='sy';sy.innerHTML='<span class="syst">☁ Sync off</span><input id="sk" type="text" placeholder="Paste your sync code" autocomplete="off" spellcheck="false" aria-label="Sync code"><button type="button" id="skb">Connect</button>';tools.append(sy);
+const syst=sy.querySelector('.syst'),ski=sy.querySelector('#sk'),skb=sy.querySelector('#skb');
 const tocLi=id=>{const a=document.querySelector('.tocsec a[href="#'+CSS.escape(id)+'"]');return a&&a.closest('li');};
 const upd=()=>{let all=0,done=0;
- for(const s of secs){const ts=[...s.querySelectorAll('details.topic')];const d=ts.filter(t=>st[t.dataset.id]).length;all+=ts.length;done+=d;
+ for(const s of secs){const ts=[...s.querySelectorAll('details.topic')];const d=ts.filter(t=>isOn(t.dataset.id)).length;all+=ts.length;done+=d;
   const p=ts.length?Math.round(d*100/ts.length):0;s._bar.style.width=p+'%';s._pct.textContent=p+'% ('+d+'/'+ts.length+')';s._all.checked=d===ts.length;s._all.indeterminate=d>0&&d<ts.length;
   if(s._toc)s._toc.textContent=p+'%';
-  for(const t of ts){const on=!!st[t.dataset.id];t.classList.toggle('done',on);t._cb.checked=on;const li=tocLi(t.dataset.id);if(li)li.classList.toggle('read',on);}}
+  for(const t of ts){const on=isOn(t.dataset.id);t.classList.toggle('done',on);t._cb.checked=on;const li=tocLi(t.dataset.id);if(li)li.classList.toggle('read',on);}}
  const p=all?Math.round(done*100/all):0;ov.querySelector('i').style.width=p+'%';ov.querySelector('.pct').textContent=p+'% ('+done+'/'+all+')';};
+let code=ls.get(SK)||'',pend={},tm=null,busy=false;
+const rpc=async(fn,body)=>{const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':AK,'Authorization':'Bearer '+AK,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return r.json();};
+const merge=r=>{let ch=false;for(const k in r){const v=r[k];if(Array.isArray(v)&&(!st[k]||+v[1]>=+st[k][1])){if(!st[k]||st[k][0]!==v[0]||st[k][1]!==v[1]){st[k]=v;ch=true;}}}if(ch){save();upd();}};
+const stamp=()=>new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+const status=(t,ok)=>{syst.textContent=t;syst.dataset.ok=ok?'1':'0';};
+const push=async all=>{if(!code)return;const d=all?st:pend;pend={};if(!Object.keys(d).length)return;
+ try{merge(await rpc('set_progress',{k:code,d}));status('☁ Synced '+stamp(),1);}catch(e){Object.assign(pend,d);status('☁ Offline, saved on this device',0);}};
+const pull=async()=>{if(!code||busy)return;busy=true;try{merge(await rpc('get_progress',{k:code}));status('☁ Synced '+stamp(),1);}catch(e){status('☁ Offline, saved on this device',0);}busy=false;};
+const showConn=()=>{const on=!!code;ski.classList.toggle('hide',on);skb.textContent=on?'Disconnect':'Connect';if(!on)status('☁ Sync off',0);};
+skb.addEventListener('click',async()=>{if(code){code='';ls.set(SK,'');showConn();return;}const v=ski.value.trim();if(v.length<16){status('☁ Code too short',0);return;}code=v;ls.set(SK,v);ski.value='';showConn();status('☁ Connecting…',0);await push(true);});
+const set=(id,on)=>{st[id]=[on?1:0,Date.now()];pend[id]=st[id];};
+const changed=()=>{save();upd();clearTimeout(tm);tm=setTimeout(()=>push(false),600);};
 for(const s of secs){const h=s.querySelector('h2');const sp=document.createElement('div');sp.className='sp';
  sp.innerHTML='<label><input type="checkbox"> Mark all read</label><div class="bar"><i></i></div><span class="pct"></span>';h.after(sp);
  s._bar=sp.querySelector('i');s._pct=sp.querySelector('.pct');s._all=sp.querySelector('input');
  const tl=document.querySelector('.tocsec a.toch[href="#'+CSS.escape(h.id)+'"]');if(tl){const x=document.createElement('span');x.className='tp';tl.append(x);s._toc=x;}
- s._all.addEventListener('change',()=>{for(const t of s.querySelectorAll('details.topic')){if(s._all.checked)st[t.dataset.id]=1;else delete st[t.dataset.id];}save();upd();});
+ s._all.addEventListener('change',()=>{for(const t of s.querySelectorAll('details.topic'))set(t.dataset.id,s._all.checked);changed();});
  for(const t of s.querySelectorAll('details.topic')){const cb=document.createElement('input');cb.type='checkbox';cb.className='rd';cb.setAttribute('aria-label','Mark topic as read');t._cb=cb;
   t.querySelector('summary').prepend(cb);cb.addEventListener('click',e=>e.stopPropagation());
-  cb.addEventListener('change',()=>{if(cb.checked)st[t.dataset.id]=1;else delete st[t.dataset.id];save();upd();});}}
-upd();
+  cb.addEventListener('change',()=>{set(t.dataset.id,cb.checked);changed();});}}
+upd();showConn();if(code)push(true);
+setInterval(pull,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull();});addEventListener('focus',pull);
 }</script></body></html>
