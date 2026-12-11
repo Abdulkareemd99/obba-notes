@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>OBBA notes</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='800' font-size='28' text-anchor='middle' fill='%23ffe600'%3EOB%3C/text%3E%3C/svg%3E"><link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23000'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='800' font-size='28' text-anchor='middle' fill='%23ffe600'%3EOB%3C/text%3E%3C/svg%3E"><meta name="theme-color" content="#000000">
 <meta name="claude:search" content="A high contrast reading copy of organized orthopedic exam study notes, grouped by subspecialty: shoulder and elbow, knee and sports, foot and ankle, pediatrics, spine and hand. Bold colored headings, yellow highlighted cutoffs, inline suggested corrections and a clickable table of contents. Like a printed revision booklet.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -355,11 +356,67 @@ details.topic.flash{animation:flash 1.4s ease}
 /* 8 reveal */
 .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
+
+/* ===== round 3 ===== */
+/* 1 hero */
+header.hero{grid-column:1/-1;margin-top:clamp(12px,2vw,20px);padding:clamp(20px,3.5vw,34px)!important;border-radius:26px;background:radial-gradient(120% 140% at 100% 0%,#3b3b3b 0%,#111 45%,#000 100%);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;box-shadow:var(--shadow-h);position:relative;overflow:hidden}
+header.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,230,0,.22),transparent 70%);pointer-events:none}
+header.hero h1{color:#fff}header.hero .sub{color:#c9c9c9}
+header.hero .logo{background:#ffe600;color:#000}
+html.dark header.hero{background:radial-gradient(120% 140% at 100% 0%,#2a2b33 0%,#16171c 55%,#101114 100%)}
+html.sepia header.hero{background:radial-gradient(120% 140% at 100% 0%,#6b5435 0%,#3a2e1d 60%,#2c2215 100%)}
+.hstat{display:flex;align-items:center;gap:18px;position:relative;z-index:1}
+.bring{--p:0;width:96px;height:96px;border-radius:50%;background:conic-gradient(#ffe600 calc(var(--p)*1%),rgba(255,255,255,.16) 0);display:flex;align-items:center;justify-content:center;position:relative;transition:--p .8s cubic-bezier(.2,.7,.2,1)}
+.bring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#111}
+html.dark .bring::before{background:#1b1c22}html.sepia .bring::before{background:#3a2e1d}
+.bring span{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.bring b{font:800 24px Manrope,Inter,sans-serif;color:#fff}.bring small{font-size:11px;color:#bbb;text-transform:uppercase;letter-spacing:.08em}
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+.hcta{display:flex;flex-direction:column;gap:8px}
+.hnum{font-size:14px;color:#d6d6d6}
+.go{border:0;border-radius:999px;background:#ffe600;color:#000;font:800 15px Inter,system-ui,sans-serif;padding:12px 20px;min-height:46px;cursor:pointer;transition:transform .15s ease,box-shadow .2s ease;box-shadow:0 6px 18px rgba(255,230,0,.25)}
+.go:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(255,230,0,.35)}.go:active{transform:scale(.97)}
+@media(max-width:600px){header.hero{border-radius:20px;padding:18px!important}.hstat{width:100%}.bring{width:78px;height:78px}.bring b{font-size:20px}.hcta{flex:1}.go{width:100%}}
+/* 2 dashboard */
+.dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 4px}
+@media(max-width:900px){.dash{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:18px;background:var(--card);border:1.5px solid var(--hair);text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;position:relative;overflow:hidden}
+.tile::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 16%,transparent),transparent 60%);pointer-events:none}
+@media(hover:hover){.tile:hover{transform:translateY(-3px);box-shadow:var(--shadow-h);border-color:color-mix(in srgb,var(--c) 50%,var(--hair))}}
+.tile .tt{display:flex;align-items:center;gap:10px;font:800 15px Manrope,Inter,sans-serif;position:relative}
+.tile .tt .sico{width:36px;height:36px;border-radius:10px}.tile .tt .sico svg{width:22px;height:22px}
+.tile .tp2{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);position:relative}
+.tile .tp2 b{color:var(--c);font-size:15px}
+.tile .mb{height:6px;border-radius:9px;background:var(--hair);overflow:hidden;position:relative}
+.tile .mb i{display:block;height:100%;width:0;background:var(--c);border-radius:9px;transition:width .6s ease}
+/* 5 gradient headers */
+.sec::before{height:140px!important;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 16%,transparent),transparent)!important}
+.sec>*{position:relative}
+/* 6 note types */
+.tb p.n-cut{box-shadow:inset 3px 0 0 color-mix(in srgb,var(--c) 70%,transparent);padding-left:10px;border-radius:2px}
+.tb p.n-mc::before{content:"★";color:#e0a800;font-size:14px;margin-right:6px}
+.tb p.n-img{border:1.5px dashed var(--hair);border-radius:12px;padding:6px 10px;margin:6px 0}
+/* 8 compact */
+html.compact body{line-height:1.42;font-size:15.5px}
+html.compact li{margin:1px 0}html.compact li>p{margin:0}
+html.compact details.topic{margin:6px 0}html.compact details.topic>summary h3,html.compact details.topic>summary h4{margin:9px 0!important}
+html.compact .tb{padding-bottom:10px!important}
+/* 9 tick pop */
+.rd.pop{animation:pop .45s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+.tickfx{position:fixed;z-index:80;pointer-events:none;font:800 18px Inter,sans-serif;color:#00a843;animation:rise .8s ease forwards}
+@keyframes rise{from{opacity:1;transform:translate(-50%,0) scale(.8)}to{opacity:0;transform:translate(-50%,-34px) scale(1.2)}}
+/* 10 scrollbar */
+html{scrollbar-color:#9aa0a6 transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(#ffe600,#c9b400);border-radius:10px;border:2px solid var(--soft)}
+html.dark ::-webkit-scrollbar-thumb{border-color:#0e0f12}
+::-webkit-scrollbar-thumb:hover{background:#000}
 </style></head><body>
 <div class="wrap">
-<header><div class="brand"><span class="logo" aria-hidden="true">OB</span><div><h1>OBBA notes</h1><p class="sub">Orthopaedic board review · organized by subspecialty</p></div></div></header>
+<header class="hero"><div class="brand"><span class="logo" aria-hidden="true">OB</span><div><h1>OBBA notes</h1><p class="sub">Orthopaedic board review · organized by subspecialty</p></div></div><div class="hstat"><div class="bring" style="--p:0"><span><b>0%</b><small>read</small></span></div><div class="hcta"><span class="hnum">0 of 0 topics</span><button type="button" class="go">Continue studying ▸</button></div></div></header>
 <details class="toc"><summary>Contents</summary><div class="tocgrid"><div class="tocsec s-purple"><a class="toch" href="#1-shoulder-elbow">1. Shoulder &amp; Elbow</a><ul><li><a href="#distal-biceps-rupture">Distal Biceps Rupture</a></li><li><a href="#shoulder-arthroplasty-tsa-rtsa-hemiarthroplasty">Shoulder Arthroplasty (TSA, rTSA, Hemiarthroplasty)</a></li><li><a href="#anterior-shoulder-instability">Anterior Shoulder Instability</a></li><li><a href="#posterior-shoulder-instability">Posterior Shoulder Instability</a></li><li><a href="#multidirectional-instability-mdi-and-inferior-laxity">Multidirectional Instability (MDI) and Inferior Laxity</a></li><li><a href="#glenohumeral-ligaments-rotator-interval-and-labral-variants">Glenohumeral Ligaments, Rotator Interval and Labral Variants</a></li><li><a href="#rotator-cuff-tears">Rotator Cuff Tears</a></li><li><a href="#shoulder-physical-exam">Shoulder Physical Exam</a></li><li><a href="#slap-tears-throwing-shoulder-and-gird">SLAP Tears, Throwing Shoulder and GIRD</a></li><li><a href="#adhesive-capsulitis-frozen-shoulder">Adhesive Capsulitis (Frozen Shoulder)</a></li><li><a href="#shoulder-nerve-disorders-and-scapular-winging">Shoulder Nerve Disorders and Scapular Winging</a></li><li><a href="#shoulder-arthroscopy-portals">Shoulder Arthroscopy Portals</a></li><li><a href="#acromioclavicular-ac-joint-injuries">Acromioclavicular (AC) Joint Injuries</a></li><li><a href="#little-leaguers-shoulder">Little Leaguer&#39;s Shoulder</a></li><li><a href="#elbow-medial-ulnar-collateral-ligament-mucl-and-the-throwing-elbow">Elbow: Medial Ulnar Collateral Ligament (MUCL) and the Throwing Elbow</a></li><li><a href="#elbow-lateral-instability-lucl-plri">Elbow: Lateral Instability (LUCL, PLRI)</a></li><li><a href="#lateral-epicondylitis-tennis-elbow">Lateral Epicondylitis (Tennis Elbow)</a></li><li><a href="#elbow-arthritis-and-stiffness">Elbow Arthritis and Stiffness</a></li><li><a href="#elbow-arthroscopy-portals">Elbow Arthroscopy Portals</a></li><li><a href="#total-elbow-arthroplasty-tea">Total Elbow Arthroplasty (TEA)</a></li></ul></div><div class="tocsec s-green"><a class="toch" href="#2-knee-sports">2. Knee &amp; Sports</a><ul><li><a href="#acl-anatomy-and-biomechanics">ACL: Anatomy and Biomechanics</a></li><li><a href="#acl-injury-and-diagnosis">ACL: Injury and Diagnosis</a></li><li><a href="#acl-reconstruction-repair-and-graft-failure">ACL: Reconstruction, Repair and Graft Failure</a></li><li><a href="#meniscal-tears">Meniscal Tears</a></li><li><a href="#patellofemoral-instability">Patellofemoral Instability</a></li><li><a href="#hip-arthroscopy-and-femoroacetabular-impingement-fai">Hip Arthroscopy and Femoroacetabular Impingement (FAI)</a></li></ul></div><div class="tocsec s-orange"><a class="toch" href="#3-foot-ankle">3. Foot &amp; Ankle</a><ul><li><a href="#hallux-valgus">Hallux Valgus</a></li><li><a href="#hallux-rigidus">Hallux Rigidus</a></li><li><a href="#bunionette-tailors-bunion">Bunionette (Tailor&#39;s Bunion)</a></li><li><a href="#lesser-toe-deformities-and-metatarsalgia">Lesser Toe Deformities and Metatarsalgia</a></li><li><a href="#tendon-balance-cavovarus-vs-flatfoot">Tendon Balance: Cavovarus vs Flatfoot</a></li><li><a href="#adult-acquired-flatfoot-posterior-tibial-tendon-insufficiency-ptti">Adult-Acquired Flatfoot / Posterior Tibial Tendon Insufficiency (PTTI)</a></li><li><a href="#gastrocnemius-tightness-silfverskiöld-test">Gastrocnemius Tightness (Silfverskiöld Test)</a></li><li><a href="#achilles-tendon-and-heel-pain">Achilles Tendon and Heel Pain</a></li><li><a href="#nerve-entrapment-of-the-foot-and-ankle">Nerve Entrapment of the Foot and Ankle</a></li><li><a href="#ankle-sprains-and-lateral-ligaments">Ankle Sprains and Lateral Ligaments</a></li><li><a href="#osteochondral-lesions-of-the-talus-olt">Osteochondral Lesions of the Talus (OLT)</a></li><li><a href="#ankle-arthroscopy-portals-and-nerves-at-risk">Ankle Arthroscopy Portals and Nerves at Risk</a></li><li><a href="#ankle-and-hallux-arthrodesis-total-ankle-arthroplasty">Ankle and Hallux Arthrodesis, Total Ankle Arthroplasty</a></li><li><a href="#diabetic-foot-and-charcot-arthropathy">Diabetic Foot and Charcot Arthropathy</a></li><li><a href="#foot-infections">Foot Infections</a></li><li><a href="#orthoses-and-shoes">Orthoses and Shoes</a></li></ul></div><div class="tocsec s-pink"><a class="toch" href="#4-pediatrics">4. Pediatrics</a><ul><li><a href="#4a-pediatric-trauma">4A. Pediatric Trauma</a></li><li><a href="#4b-pediatric-infections">4B. Pediatric Infections</a></li><li><a href="#4c-pediatric-hip">4C. Pediatric Hip</a></li><li><a href="#4d-pediatric-lower-limb-alignment">4D. Pediatric Lower Limb Alignment</a></li><li><a href="#4e-pediatric-upper-limb-and-shoulder-girdle">4E. Pediatric Upper Limb and Shoulder Girdle</a></li><li><a href="#4f-pediatric-foot">4F. Pediatric Foot</a></li><li><a href="#4g-neuromuscular-disorders">4G. Neuromuscular Disorders</a></li><li><a href="#4h-skeletal-dysplasias-and-syndromes">4H. Skeletal Dysplasias and Syndromes</a></li></ul></div><div class="tocsec s-red"><a class="toch" href="#5-spine">5. Spine</a><ul><li><a href="#spinal-anatomy-pedicle-diameter">Spinal Anatomy: Pedicle Diameter</a></li><li><a href="#pyogenic-vertebral-osteomyelitis-and-discitis">Pyogenic Vertebral Osteomyelitis and Discitis</a></li><li><a href="#spinal-epidural-abscess">Spinal Epidural Abscess</a></li><li><a href="#spinal-tuberculosis-potts-disease">Spinal Tuberculosis (Pott&#39;s Disease)</a></li><li><a href="#cervical-degenerative-disorders-cervical-spondylosis">Cervical Degenerative Disorders: Cervical Spondylosis</a></li><li><a href="#cervical-radiculopathy">Cervical Radiculopathy</a></li><li><a href="#cervical-myelopathy">Cervical Myelopathy</a></li><li><a href="#lumbar-disc-herniation">Lumbar Disc Herniation</a></li><li><a href="#lumbar-spinal-stenosis">Lumbar Spinal Stenosis</a></li><li><a href="#spondylolisthesis">Spondylolisthesis</a></li><li><a href="#ankylosing-spondylitis-as">Ankylosing Spondylitis (AS)</a></li><li><a href="#diffuse-idiopathic-skeletal-hyperostosis-dish">Diffuse Idiopathic Skeletal Hyperostosis (DISH)</a></li><li><a href="#ossification-of-the-posterior-longitudinal-ligament-opll">Ossification of the Posterior Longitudinal Ligament (OPLL)</a></li><li><a href="#cervical-spine-immobilization">Cervical Spine Immobilization</a></li><li><a href="#adolescent-idiopathic-scoliosis-ais">Adolescent Idiopathic Scoliosis (AIS)</a></li><li><a href="#juvenile-idiopathic-scoliosis-49-years">Juvenile Idiopathic Scoliosis (4–9 years)</a></li><li><a href="#infantile-idiopathic-scoliosis-younger-than-3">Infantile Idiopathic Scoliosis (younger than 3)</a></li><li><a href="#congenital-scoliosis">Congenital Scoliosis</a></li><li><a href="#neuromuscular-scoliosis">Neuromuscular Scoliosis</a></li><li><a href="#scheuermanns-kyphosis">Scheuermann&#39;s Kyphosis</a></li></ul></div><div class="tocsec s-teal"><a class="toch" href="#6-hand">6. Hand</a><ul><li><a href="#hand-neuropathies-carpal-tunnel-syndrome">Hand Neuropathies: Carpal Tunnel Syndrome</a></li><li><a href="#pronator-syndrome">Pronator Syndrome</a></li><li><a href="#cubital-tunnel-syndrome">Cubital Tunnel Syndrome</a></li><li><a href="#ulnar-tunnel-syndrome-guyons-canal">Ulnar Tunnel Syndrome (Guyon&#39;s Canal)</a></li><li><a href="#radial-nerve-compression">Radial Nerve Compression</a></li><li><a href="#congenital-hand-and-arm-differences">Congenital Hand and Arm Differences</a></li></ul></div><div class="tocsec s-grey"><a class="toch" href="#suggested-corrections-medical-notes">Suggested Corrections &amp; Medical Notes</a><ul><li><a href="#editing-notes-where-a-word-had-to-be-interpreted">Editing notes (where a word had to be interpreted)</a></li></ul></div></div></details>
-<div class="tools"><input id="q" type="search" placeholder="Search notes (e.g. Cobb, PIN, Pavlik)" aria-label="Search notes" autocomplete="off"><span id="cnt" aria-live="polite"></span><button id="mode" type="button" aria-pressed="false">🌙 Dark mode</button><button id="ex" type="button">Expand all</button><button id="co" type="button">Collapse all</button></div><main><section class="sec s-purple" id="sec-1-shoulder-elbow">
+<div class="tools"><input id="q" type="search" placeholder="Search notes (e.g. Cobb, PIN, Pavlik)" aria-label="Search notes" autocomplete="off"><span id="cnt" aria-live="polite"></span><button id="mode" type="button" aria-pressed="false">🌙 Dark mode</button><button id="sp" type="button" aria-pressed="false">↕ Compact</button><button id="ex" type="button">Expand all</button><button id="co" type="button">Collapse all</button></div><main><section class="sec s-purple" id="sec-1-shoulder-elbow">
 <h2 id="1-shoulder-elbow"><span class="c-purple">1. Shoulder &amp; Elbow</span></h2>
 <details class="topic" data-id="distal-biceps-rupture"><summary><h3 id="distal-biceps-rupture"><span class="c-purple">Distal Biceps Rupture</span></h3></summary><div class="tb">
 <ul><li><p>Biceps tendon avulsion: <a href="https://youtu.be/mOPDcu4-iY4?si=s0Ln-O9CmfuLwCOH">video</a></p></li><li><p>The main loss in biceps avulsion is in <strong>supination</strong> more than flexion.</p></li><li><p>The single-incision technique for distal biceps tendon repairs is performed using the interval between the brachioradialis (BR) and the pronator teres (PT), which, when split, should lead directly to the radial tuberosity.</p><ul><li><p>Injury to the lateral antebrachial cutaneous nerve (LABCN), which originates from the lateral cord of the brachial plexus, is more common with single-incision distal biceps repairs.</p></li><li><p>When performing a single-incision distal biceps repair, the arm is supinated to protect the posterior interosseous nerve (PIN). A PIN injury would manifest as weakness in wrist extension.</p></li></ul></li><li><p>Partial distal biceps tendon tears <strong><mark>most common</mark></strong>ly occur at the radial aspect of the radial tuberosity insertion. In repair or reconstruction we put the tendon mostly ulnarly to strengthen supination.</p></li></ul>
@@ -896,4 +953,32 @@ if('IntersectionObserver' in window){const els=[...document.querySelectorAll('se
  const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}},{rootMargin:'0px 0px -5% 0px'});
  for(const el of els){if(el.getBoundingClientRect().top<vh)continue;el.classList.add('rv');io.observe(el);}
  addEventListener('hashchange',()=>els.forEach(e=>e.classList.add('in')));document.getElementById('q')&&document.getElementById('q').addEventListener('input',()=>els.forEach(e=>e.classList.add('in')));}
+}</script><script>{
+const secs=[...document.querySelectorAll('section.sec')].filter(s=>!/suggested-corrections/.test(s.id)&&s.querySelector('details.topic'));
+const topics=()=>secs.flatMap(s=>[...s.querySelectorAll('details.topic')]);
+/* hero */
+const ovp=document.querySelector('.ov .pct'),br=document.querySelector('.bring'),hn=document.querySelector('.hnum');
+const hup=()=>{const m=(ovp&&ovp.textContent||'').match(/(\d+)%\s*\((\d+)\/(\d+)\)/);if(!m)return;br.style.setProperty('--p',m[1]);br.querySelector('b').textContent=m[1]+'%';hn.textContent=m[2]+' of '+m[3]+' topics read';
+ const g=document.querySelector('.go');g.textContent=+m[2]===0?'Start studying ▸':(+m[2]===+m[3]?'Review from the start ▸':'Continue studying ▸');};
+if(ovp){hup();new MutationObserver(hup).observe(ovp,{childList:true,characterData:true,subtree:true});}
+document.querySelector('.go').addEventListener('click',()=>{const ts=topics();const t=ts.find(x=>!x.classList.contains('done'))||ts[0];if(!t)return;t.open=true;t.classList.add('in');t.scrollIntoView({block:'start',behavior:'smooth'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash');});
+/* dashboard */
+const main=document.querySelector('main');const d=document.createElement('nav');d.className='dash';d.setAttribute('aria-label','Subspecialties');
+for(const s of secs){const h=s.querySelector('h2');const col=(s.className.match(/s-(\w+)/)||[])[1];const a=document.createElement('a');a.className='tile s-'+col;a.href='#'+h.id;
+ const ic=h.querySelector('.sico');const name=h.textContent.trim().replace(/^\d+\.\s*/,'');
+ a.innerHTML='<span class="tt">'+(ic?ic.outerHTML:'')+'<span></span></span><span class="tp2"><span class="cnt2"></span><b>0%</b></span><span class="mb"><i></i></span>';a.querySelector('.tt>span:last-child').textContent=name;d.append(a);
+ const pct=s.querySelector('.sp .pct');const up=()=>{const m=(pct&&pct.textContent||'').match(/(\d+)%\s*\((\d+)\/(\d+)\)/);if(!m)return;a.querySelector('b').textContent=m[1]+'%';a.querySelector('.mb i').style.width=m[1]+'%';a.querySelector('.cnt2').textContent=m[2]+' / '+m[3]+' topics';};
+ if(pct){up();new MutationObserver(up).observe(pct,{childList:true,characterData:true,subtree:true});}}
+main.prepend(d);
+/* note types */
+for(const p of document.querySelectorAll('.tb p')){const t=p.textContent.toLowerCase();
+ if(p.querySelector('.nimg'))p.classList.add('n-img');
+ if(/most common/.test(t))p.classList.add('n-mc');else if(p.querySelector('mark:not(.uh):not(.hit)'))p.classList.add('n-cut');}
+/* spacing toggle */
+const sb=document.getElementById('sp'),R=document.documentElement;
+const ss=c=>{R.classList.toggle('compact',c);sb.textContent=c?'↕ Comfortable':'↕ Compact';sb.setAttribute('aria-pressed',c);try{localStorage.setItem('obba-space',c?'c':'n')}catch(e){}};
+let sv=null;try{sv=localStorage.getItem('obba-space')}catch(e){}ss(sv==='c');sb.addEventListener('click',()=>ss(!R.classList.contains('compact')));
+/* tick pop */
+document.addEventListener('change',e=>{const cb=e.target;if(!cb.matches||!cb.matches('.rd')||!cb.checked)return;cb.classList.remove('pop');void cb.offsetWidth;cb.classList.add('pop');
+ const r=cb.getBoundingClientRect();const f=document.createElement('div');f.className='tickfx';f.textContent='✓';f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top-6)+'px';document.body.append(f);setTimeout(()=>f.remove(),850);});
 }</script></body></html>
