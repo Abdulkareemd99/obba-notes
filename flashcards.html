@@ -152,6 +152,17 @@ html.dark .fcshow{background:#ffe600;color:#000}
 .fcdone .acts button{border:0;border-radius:999px;padding:12px 20px;font:800 15px Inter,sans-serif;cursor:pointer;background:var(--soft,#eee);color:inherit}
 .fcdone .acts button.p{background:#ffe600;color:#000}
 
+.fcbtns{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:700px){.fcbtns{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.fcbtns .r5{background:#757575}.fcbtns .r6{background:linear-gradient(135deg,#ffd600,#ff9800);color:#000}
+.fcpre{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.fcnt{border:2px solid var(--hair);background:var(--card);color:var(--mut);border-radius:14px;font:800 14px Inter,sans-serif;padding:0 16px;cursor:pointer;transition:transform .15s,background .2s}
+.fcnt:hover{background:var(--soft)}.fcnt:active{transform:scale(.96)}
+.fcw.go5{transform:translateY(60px) scale(.9);opacity:0}
+.fcw.go6{transform:translateY(-50px) scale(1.06) rotate(-2deg);opacity:0;filter:drop-shadow(0 0 24px rgba(255,214,0,.9))}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.st.kn b{color:#00897b}.st.nt b{color:#757575}
 .xm{font-size:14px;color:var(--mut);margin-bottom:8px}.xm img{max-width:100%;border-radius:12px}
 </style>
 </head>
@@ -208,15 +219,15 @@ const dkey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth(
 const eod=()=>{const d=new Date();d.setHours(23,59,59,999);return +d;};
 const log=day=>{const v=st['fcd:'+day];return v&&v[2]?v[2]:{n:0,w:0};};
 const GAP={1:2,2:5,3:7,4:9};
-const sched=(s0,r,now)=>{const s=s0?Object.assign({},s0):{r:0,l:0};s.s='r';s.g=r;s.i=GAP[r];if(r===1)s.l=(s.l||0)+1;s.d=now+s.i*DAY;s.r=(s.r||0)+1;s.t=now;return s;};
+const sched=(s0,r,now)=>{const s=s0?Object.assign({},s0):{r:0,l:0};if(r===5){s.s='x';s.t=now;delete s.d;return s;}if(r===6){s.s='m';s.g=6;s.d=8.64e15;s.r=(s.r||0)+1;s.t=now;return s;}s.s='r';s.g=r;s.i=GAP[r];if(r===1)s.l=(s.l||0)+1;s.d=now+s.i*DAY;s.r=(s.r||0)+1;s.t=now;return s;};
 const fmt=ms=>{const m=Math.round(ms/MIN);if(m<60)return Math.max(1,m)+'m';const h=Math.round(m/60);if(h<24)return h+'h';const d=Math.round(h/24);if(d<31)return d+'d';const mo=Math.round(d/30);return mo<12?mo+'mo':(d/365).toFixed(1)+'y';};
-const mastered=s=>s&&s.g>=3;const weakc=s=>s&&s.g<=2;
+const mastered=s=>s&&s.s==='m';const known=s=>s&&s.s==='r'&&s.g>=3;const weakc=s=>s&&s.s==='r'&&s.g<=2;const isNew=s=>!s||s.s==='x';
 /* index */
 const cards=D.cards,topics=D.topics,secs=D.secs;
 topics.forEach(t=>t.cards=[]);secs.forEach(s=>{s.cards=[];s.topics=[];});
 topics.forEach((t,i)=>secs[t.s].topics.push(i));
 cards.forEach(c=>{topics[c.t].cards.push(c);secs[topics[c.t].s].cards.push(c);});
-const cnt=list=>{const now=Date.now(),e=eod();let due=0,nw=0,lrn=0,mas=0,seen=0,lap=0;for(const c of list){const s=S(c.i);if(!s){nw++;continue;}seen++;lap+=s.l||0;if(mastered(s))mas++;if(weakc(s))lrn++;if(s.d<=e)due++;}return{due,nw,lrn,mas,seen,lap,tot:list.length};};
+const cnt=list=>{const e=eod();let due=0,nw=0,nt=0,lrn=0,kn=0,mas=0,seen=0,lap=0;for(const c of list){const s=S(c.i);if(!s){nw++;continue;}if(s.s==='x'){nw++;nt++;continue;}seen++;lap+=s.l||0;if(mastered(s)){mas++;continue;}if(known(s))kn++;if(weakc(s))lrn++;if(s.d<=e)due++;}return{due,nw,nt,lrn,kn,mas,seen,lap,tot:list.length-nt};};
 const newLeft=()=>{const lim=+$('#newlim').value;return Math.max(0,lim-log(dkey(Date.now())).w);};
 const nl=$('#newlim');nl.value=ls.get('obba-fc-new')||'20';nl.onchange=()=>{ls.set('obba-fc-new',nl.value);render();};
 const streak=()=>{let n=0;const d=new Date();if(!log(dkey(+d)).n)d.setDate(d.getDate()-1);while(log(dkey(+d)).n){n++;d.setDate(d.getDate()-1);}return n;};
@@ -226,10 +237,10 @@ const render=()=>{const a=cnt(cards),nlft=newLeft(),avail=a.due+Math.min(nlft,a.
  $('#hnum').textContent=a.mas+' of '+a.tot+' cards mastered · '+a.due+' due';
  const g=$('#goall');g.textContent=avail?'Study now ▸ ('+avail+')':'All caught up ✓';g.disabled=!avail;
  const td=log(dkey(Date.now()));
- $('#stats').innerHTML=[['due',a.due,'Due now'],['new',Math.min(nlft,a.nw),'New today'],['lrn',a.lrn,'Needs work'],['mas',a.mas,'Mastered'],['str',streak()+(streak()?' 🔥':''),'Day streak'],['',td.n,'Reviewed today']].map(x=>'<div class="st '+x[0]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></div>').join('');
+ $('#stats').innerHTML=[['due',a.due,'Due now'],['new',Math.min(nlft,a.nw),'New today'],['lrn',a.lrn,'Needs work'],['kn',a.kn,'Known'],['mas',a.mas,'Mastered'],['nt',a.nt,'Not taken yet'],['str',streak()+(streak()?' 🔥':''),'Day streak'],['',td.n,'Reviewed today']].map(x=>'<div class="st '+x[0]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></div>').join('');
  /* forecast */
  const f=Array(10).fill(0),base=new Date();base.setHours(0,0,0,0);
- for(const c of cards){const s=S(c.i);if(!s)continue;const k=Math.floor((s.d-base)/DAY);f[Math.max(0,k)]!==undefined&&k<10&&(f[Math.max(0,k)]++);}
+ for(const c of cards){const s=S(c.i);if(!s||s.s!=='r')continue;const k=Math.floor((s.d-base)/DAY);f[Math.max(0,k)]!==undefined&&k<10&&(f[Math.max(0,k)]++);}
  const mx=Math.max(1,...f);const dn=['Today','Tmrw'];$('#fore').innerHTML=f.map((v,i)=>{const d=new Date(+base+i*DAY);return '<div><b>'+v+'</b><i style="height:0" data-h="'+Math.round(v*80/mx)+'"></i>'+(dn[i]||d.toLocaleDateString([],{weekday:'short'}))+'</div>';}).join('');
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#fore i').forEach(i=>i.style.height=Math.max(3,+i.dataset.h)+'px')));
  /* weakest */
@@ -252,7 +263,7 @@ let Q=[],qi=0,total=0,scope=null,sess=null,flipped=false,cur=null,cram=false;
 const inScope=(c,sc)=>sc.t!==undefined?c.t===sc.t:sc.s!==undefined?topics[c.t].s===sc.s:true;
 const scopeName=sc=>sc.t!==undefined?topics[sc.t].n:sc.s!==undefined?secs[sc.s].n:'All subspecialties';
 const build=sc=>{const now=Date.now(),e=eod(),L=[],R=[],N=[];
- for(const c of cards){if(!inScope(c,sc))continue;const s=S(c.i);if(!s)N.push(c);else if(s.d<=e)R.push(c);}
+ const X=[];for(const c of cards){if(!inScope(c,sc))continue;const s=S(c.i);if(!s)N.push(c);else if(s.s==='x')X.push(c);else if(s.s==='r'&&s.d<=e)R.push(c);}X.sort((a,b)=>S(a.i).t-S(b.i).t);N.push(...X);
  R.sort((a,b)=>S(a.i).d-S(b.i).d);
  const lim=sc.t!==undefined?N.length:Math.min(N.length,newLeft());
  const q=R.concat(N.slice(0,lim));for(let i=0;i<L.length;i++)q.splice(Math.min(q.length,i*3),0,L[i]);return q;};
@@ -260,30 +271,30 @@ const open=()=>{M.classList.add('on');root.style.overflow='hidden';};
 const close=()=>{M.classList.remove('on');root.style.overflow='';render();};
 M.addEventListener('click',e=>{if(e.target===M)close();});
 const start=(sc,force)=>{scope=sc;cram=!!force;Q=build(sc);
- if(!Q.length&&force){Q=cards.filter(c=>inScope(c,sc));for(let i=Q.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[Q[i],Q[j]]=[Q[j],Q[i]];}}
+ if(!Q.length&&force){Q=cards.filter(c=>inScope(c,sc)&&!mastered(S(c.i)));for(let i=Q.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[Q[i],Q[j]]=[Q[j],Q[i]];}}
  qi=0;total=Q.length;sess={n:0,a:0,t0:Date.now()};open();
  if(!Q.length){P.innerHTML='<div class="fch"><h2>'+esc(scopeName(sc))+'</h2><button class="fcx" aria-label="Close">✕</button></div><div class="fcdone fcv"><div class="big">✅</div><h3>Nothing due here</h3><p style="color:var(--mut)">All cards in this deck are scheduled for later. You can still practise them now.</p><div class="acts"><button class="p" id="cram">Practise all cards</button><button id="bk">Back</button></div></div>';
   P.querySelector('.fcx').onclick=close;$('#bk').onclick=close;$('#cram').onclick=()=>start(sc,true);return;}
- P.innerHTML='<div class="fch"><button class="fcback" id="bk">‹ Decks</button><h2>'+esc(scopeName(sc))+'</h2><button class="fcx" aria-label="Close">✕</button></div><div class="fcbar"><i id="pb"></i></div><div class="fccnt" id="qc"></div><div class="fcw" id="fw"><div class="fcc" id="fc"><div class="fci"><div class="face front" id="ff"></div><div class="face back" id="fb"></div></div></div></div><div id="ctl"></div><div class="fckeys">Space = show answer · 1 Again · 2 Hard · 3 Good · 4 Easy · Esc = close</div>';
+ P.innerHTML='<div class="fch"><button class="fcback" id="bk">‹ Decks</button><h2>'+esc(scopeName(sc))+'</h2><button class="fcx" aria-label="Close">✕</button></div><div class="fcbar"><i id="pb"></i></div><div class="fccnt" id="qc"></div><div class="fcw" id="fw"><div class="fcc" id="fc"><div class="fci"><div class="face front" id="ff"></div><div class="face back" id="fb"></div></div></div></div><div id="ctl"></div><div class="fckeys">Space = show answer · 1 Again · 2 Hard · 3 Good · 4 Easy · 5 Not taken · 6 Mastered · Esc = close</div>';
  P.querySelector('.fcx').onclick=close;$('#bk').onclick=close;
  const fc=$('#fc');fc.addEventListener('click',e=>{if(e.target.closest('a'))return;if(!flipped)reveal();});
  swipe(fc);show(true);};
 const crumbHTML=c=>{const t=topics[c.t],s=secs[t.s];return '<div class="crumb"><span>'+esc(s.n)+'</span><span class="sep">›</span><span>'+esc(t.n)+'</span>'+c.c.map(x=>'<span class="sep">›</span><span>'+esc(x)+'</span>').join('')+'</div>';};
-const counts=()=>{let n=0,r=0;for(let i=qi;i<Q.length;i++){const s=S(Q[i].i);if(!s)n++;else r++;}$('#qc').innerHTML='<span class="cn">'+n+' new</span><span class="cr">'+r+' review</span><span style="margin-left:auto">'+Math.min(qi+1,Q.length)+' / '+Q.length+'</span>';$('#pb').style.width=(total?Math.round(qi*100/Math.max(total,Q.length)):0)+'%';};
+const counts=()=>{let n=0,r=0;for(let i=qi;i<Q.length;i++){const s=S(Q[i].i);if(isNew(s))n++;else r++;}$('#qc').innerHTML='<span class="cn">'+n+' new</span><span class="cr">'+r+' review</span><span style="margin-left:auto">'+Math.min(qi+1,Q.length)+' / '+Q.length+'</span>';$('#pb').style.width=(total?Math.round(qi*100/Math.max(total,Q.length)):0)+'%';};
 const show=first=>{if(qi>=Q.length){done();return;}cur=Q[qi];flipped=false;const t=topics[cur.t],col=secs[t.s].c;
  const fw=$('#fw');fw.className='fcw s-'+col+(first?'':' enter');$('#fc').classList.remove('flip');
  const q=cur.k==='cloze'?'<div class="lbl">Fill the blanks</div><div>'+cur.f+'</div>':cur.k==='start'?'<div class="lbl">Complete the note</div><div>'+cur.f+'</div>':'<div class="lbl">Recall the note from this topic</div>';
  $('#ff').innerHTML=crumbHTML(cur)+'<div class="fcq">'+q+'</div><div class="fctap">Tap the card or press Space to reveal</div>';
  $('#fb').innerHTML=crumbHTML(cur)+'<div class="fca">'+cur.b+'</div>';
- $('#ctl').innerHTML='<button class="fcshow" id="sh">Show answer</button>';$('#sh').onclick=reveal;counts();
+ $('#ctl').innerHTML='<div class="fcpre"><button class="fcshow" id="sh">Show answer</button><button class="fcnt" id="nt" title="Haven&#39;t studied this yet (key 5)">Not taken yet</button></div>';$('#sh').onclick=reveal;$('#nt').onclick=()=>rate(5);counts();
  if(!first)requestAnimationFrame(()=>requestAnimationFrame(()=>fw.classList.remove('enter')));};
 const reveal=()=>{if(flipped||!cur)return;flipped=true;$('#fc').classList.add('flip');const now=Date.now(),s=S(cur.i);
- $('#ctl').innerHTML='<div class="fcbtns">'+[[1,'Again'],[2,'Hard'],[3,'Good'],[4,'Easy']].map(([r,l])=>'<button class="r'+r+'" data-r="'+r+'">'+l+'<small>'+GAP[r]+' days</small></button>').join('')+'</div>';
+ $('#ctl').innerHTML='<div class="fcbtns">'+[[1,'Again',GAP[1]+' days'],[2,'Hard',GAP[2]+' days'],[3,'Good',GAP[3]+' days'],[4,'Easy',GAP[4]+' days'],[5,'Not taken yet','not counted'],[6,'Mastered ★','never again']].map(([r,l,x])=>'<button class="r'+r+'" data-r="'+r+'">'+l+'<small>'+x+'</small></button>').join('')+'</div>';
  $('#ctl').querySelectorAll('button').forEach(b=>b.onclick=()=>rate(+b.dataset.r));};
 let rating=false;
-const rate=r=>{if(!flipped||rating)return;rating=true;const now=Date.now(),s0=S(cur.i),wasNew=!s0,s=sched(s0,r,now);
- put(cur.i,[1,now,s]);const dk2='fcd:'+dkey(now),lg=Object.assign({n:0,w:0},log(dkey(now)));lg.n++;if(wasNew)lg.w++;put(dk2,[1,now,lg]);
- sess.n++;if(r===1)sess.a++;
+const rate=r=>{if((!flipped&&r!==5)||rating||!cur)return;rating=true;const now=Date.now(),s0=S(cur.i),wasNew=isNew(s0),s=sched(s0,r,now);
+ put(cur.i,[1,now,s]);if(r!==5){const dk2='fcd:'+dkey(now),lg=Object.assign({n:0,w:0},log(dkey(now)));lg.n++;if(wasNew)lg.w++;put(dk2,[1,now,lg]);
+ sess.n++;if(r===1)sess.a++;}
  const fw=$('#fw');fw.classList.add('go'+r);
  setTimeout(()=>{rating=false;qi++;show(false);},300);};
 const done=()=>{const mins=Math.max(1,Math.round((Date.now()-sess.t0)/MIN)),acc=sess.n?Math.round((sess.n-sess.a)*100/sess.n):0;
@@ -295,7 +306,7 @@ const swipe=el=>{let x0=null,dx=0;const fw=()=>$('#fw');
  el.addEventListener('touchmove',e=>{if(x0===null)return;dx=e.touches[0].clientX-x0;fw().style.transform='translateX('+dx+'px) rotate('+(dx/30)+'deg)';},{passive:true});
  el.addEventListener('touchend',()=>{if(x0===null)return;const w=fw();w.classList.remove('drag');w.style.transform='';x0=null;if(dx>90)rate(3);else if(dx<-90)rate(1);});};
 document.addEventListener('keydown',e=>{if(!M.classList.contains('on'))return;if(e.key==='Escape'){close();return;}if(!cur)return;
- if(e.key===' '||e.key==='Enter'){e.preventDefault();flipped?rate(3):reveal();}else if(flipped&&/^[1-4]$/.test(e.key))rate(+e.key);});
+ if(e.key===' '||e.key==='Enter'){e.preventDefault();flipped?rate(3):reveal();}else if(e.key==='5')rate(5);else if(flipped&&/^[1-6]$/.test(e.key))rate(+e.key);});
 /* go */
 render();showConn();if(code)push(true);
 setInterval(()=>{pull();if(!M.classList.contains('on'))render();},60000);
