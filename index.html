@@ -1037,4 +1037,41 @@ let sv=null;try{sv=localStorage.getItem('obba-space')}catch(e){}ss(sv==='c');sb.
 /* tick pop */
 document.addEventListener('change',e=>{const cb=e.target;if(!cb.matches||!cb.matches('.rd')||!cb.checked)return;cb.classList.remove('pop');void cb.offsetWidth;cb.classList.add('pop');
  const r=cb.getBoundingClientRect();const f=document.createElement('div');f.className='tickfx';f.textContent='✓';f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top-6)+'px';document.body.append(f);setTimeout(()=>f.remove(),850);});
-}</script></body></html>
+}</script><!--RAIL--><style>
+.rail{position:fixed;z-index:70;display:flex;gap:8px}
+.rb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:16px;background:transparent;color:#fff;font:700 11.5px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;transition:background .2s,transform .15s,color .2s}
+.rb svg{width:24px;height:24px}
+.rb:hover{background:rgba(255,255,255,.12)}.rb:active{transform:scale(.94)}
+.rb.on{background:#ffe600;color:#000}
+.rb .bd{position:absolute;top:4px;right:6px;min-width:18px;height:18px;border-radius:9px;background:#ffe600;color:#000;font-size:10.5px;display:none;align-items:center;justify-content:center;padding:0 5px}
+@media(min-width:1100px){
+ body{padding-left:84px}
+ .rail{left:12px;top:50%;transform:translateY(-50%);flex-direction:column;padding:10px 8px;border-radius:24px;background:radial-gradient(140% 120% at 0% 0%,#3b3b3b,#000 70%);box-shadow:0 16px 40px rgba(0,0,0,.28);animation:railin .6s cubic-bezier(.2,.8,.2,1)}
+ .rb{width:64px;height:64px;position:relative}
+ .rail .sp2{height:1px;background:rgba(255,255,255,.15);margin:2px 8px}
+ html.toc-hide details.toc{display:none!important}
+ html.toc-hide .wrap{grid-template-columns:minmax(0,1fr)!important;max-width:980px!important}
+ html.toc-hide .tools,html.toc-hide main,html.toc-hide footer{grid-column:1/-1!important}
+}
+@keyframes railin{from{opacity:0;transform:translate(-20px,-50%)}to{opacity:1;transform:translateY(-50%)}}
+@media(max-width:1099px){
+ .fab{display:none!important}
+ .rail{left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));padding:6px;border-radius:999px;background:#000;box-shadow:0 12px 30px rgba(0,0,0,.3);animation:railup .5s cubic-bezier(.2,.8,.2,1)}
+ .rb{flex-direction:row;gap:8px;height:46px;padding:0 18px;border-radius:999px;font-size:14px}
+ .rb svg{width:20px;height:20px}
+ .rail .sp2{display:none}
+ body{padding-bottom:76px}
+}
+@keyframes railup{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translateX(-50%)}}
+</style><script>{
+const toc=document.querySelector('details.toc'),wide=matchMedia('(min-width:1100px)');
+const r=document.createElement('nav');r.className='rail';r.setAttribute('aria-label','Quick navigation');
+const fcURL=location.protocol==='file:'?'OBBA-flashcards.html':/github\.io$/.test(location.hostname)?'flashcards.html':'https://abdulkareemd99.github.io/obba-notes/flashcards.html';
+r.innerHTML='<button type="button" class="rb" id="rbc" title="Show or hide contents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Contents</span></button><div class="sp2"></div><a class="rb" id="rbf" href="'+fcURL+'"'+(/^https:/.test(fcURL)?' target="_blank" rel="noopener"':'')+' title="Open flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="14" height="13" rx="2.5"/><path d="M7 7V5.5A2.5 2.5 0 0 1 9.5 3h9A2.5 2.5 0 0 1 21 5.5v9a2.5 2.5 0 0 1-2.5 2.5H17"/></svg><span>Flashcards</span></a>';
+document.body.append(r);
+const rbc=r.querySelector('#rbc');let hid=false;try{hid=localStorage.getItem('obba-toc-hide')==='1'}catch(e){}
+const paint=()=>{document.documentElement.classList.toggle('toc-hide',hid&&wide.matches);rbc.classList.toggle('on',wide.matches&&!hid);};paint();
+wide.addEventListener?wide.addEventListener('change',paint):wide.addListener(paint);
+rbc.addEventListener('click',()=>{if(wide.matches){hid=!hid;try{localStorage.setItem('obba-toc-hide',hid?'1':'0')}catch(e){}paint();}else{const f=document.querySelector('.fab');if(f)f.click();}});
+}</script>
+</body></html>
