@@ -188,6 +188,16 @@ details.lc>summary::-webkit-details-marker{display:none}
 html.dark .chip{filter:brightness(.85)}
 .lb{padding:0 16px 14px;border-top:1px dashed var(--hair);padding-top:12px;animation:fcin .3s ease}
 .more{margin:8px auto;display:flex}
+.sn.rst{margin-top:8px;border-top:1px solid var(--hair);border-radius:0 0 14px 14px;padding-top:14px;color:#c62828}
+.sn.rst:hover{background:#ffebee}html.dark .sn.rst:hover{background:#3a1d1d}
+@media(max-width:820px){.sn.rst{margin-top:0;border-top:0;border-radius:14px;padding-top:9px}}
+.rsl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:600;margin:12px 0}
+.rsl select{font:600 14px Inter,sans-serif;padding:8px 10px;border-radius:10px;border:1px solid var(--hair);background:var(--card);color:var(--ink)}
+.rsb{display:flex;gap:10px;margin-top:16px}
+.rsx{border:0;border-radius:999px;background:#c62828;color:#fff;font:800 15px Inter,sans-serif;padding:11px 20px;cursor:pointer;transition:transform .15s,background .2s}
+.rsx.arm{background:#8e0000;animation:shake .4s}.rsx:active{transform:scale(.96)}.rsx[disabled]{opacity:.6}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.rsm{color:#2e7d32;font-weight:700;min-height:1.4em}
 .xm{font-size:14px;color:var(--mut);margin-bottom:8px}.xm img{max-width:100%;border-radius:12px}
 </style>
 </head>
@@ -244,7 +254,7 @@ const put=(k,v)=>{st[k]=v;pend[k]=v;save();clearTimeout(tm);tm=setTimeout(()=>pu
 const S=id=>{const v=st[id];return v&&v[0]&&v[2]?v[2]:null;};
 const dkey=t=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
 const eod=()=>{const d=new Date();d.setHours(23,59,59,999);return +d;};
-const log=day=>{const v=st['fcd:'+day];return v&&v[2]?v[2]:{n:0,w:0};};
+const log=day=>{const v=st['fcd:'+day];return v&&v[0]&&v[2]?v[2]:{n:0,w:0};};
 const GAP={1:2,2:5,3:7,4:9};
 const sched=(s0,r,now)=>{const s=s0?Object.assign({},s0):{r:0,l:0};if(r===5){s.s='x';s.t=now;delete s.d;return s;}if(r===6){s.s='m';s.g=6;s.d=8.64e15;s.r=(s.r||0)+1;s.t=now;return s;}s.s='r';s.g=r;s.i=GAP[r];if(r===1)s.l=(s.l||0)+1;s.d=now+s.i*DAY;s.r=(s.r||0)+1;s.t=now;return s;};
 const fmt=ms=>{const m=Math.round(ms/MIN);if(m<60)return Math.max(1,m)+'m';const h=Math.round(m/60);if(h<24)return h+'h';const d=Math.round(h/24);if(d<31)return d+'d';const mo=Math.round(d/30);return mo<12?mo+'mo':(d/365).toFixed(1)+'y';};
@@ -297,7 +307,7 @@ const build=sc=>{const now=Date.now(),e=eod(),L=[],R=[],N=[];
  const lim=(sc.t!==undefined||sc.f==='not')?N.length:Math.min(N.length,newLeft());
  const q=R.concat(N.slice(0,lim));for(let i=0;i<L.length;i++)q.splice(Math.min(q.length,i*3),0,L[i]);return q;};
 const open=()=>{M.classList.add('on');root.style.overflow='hidden';};
-const close=()=>{M.classList.remove('on');root.style.overflow='';render();if(view!=='dash')list();};
+const close=()=>{M.classList.remove('on');root.style.overflow='';render();if(view!=='dash')list();else sideR();};
 M.addEventListener('click',e=>{if(e.target===M)close();});
 const start=(sc,force)=>{scope=sc;cram=!!force;Q=build(sc);
  if(!Q.length&&force){Q=cards.filter(c=>inScope(c,sc)&&!mastered(S(c.i)));for(let i=Q.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[Q[i],Q[j]]=[Q[j],Q[i]];}}
@@ -342,8 +352,8 @@ let view='dash',lf={s:'',q:'',st:'',n:80};
 const statusOf=s=>!s?['New','n']:s.s==='x'?['Not taken yet','x']:s.s==='m'?['Mastered ★','m']:s.g>=3?['Known','k']:['Needs work','w'];
 const side=$('#side');
 const sideR=()=>{let tk=0,nt=0;for(const c of cards){isNew(S(c.i))?nt++:tk++;}
- side.innerHTML=[['dash','📊','Dashboard',''],['all','🗂','All flashcards',cards.length],['taken','✅','Taken',tk],['not','⏳','Not taken',nt]].map(x=>'<button class="sn'+(view===x[0]?' on':'')+'" data-v="'+x[0]+'"><span class="si">'+x[1]+'</span><span class="sl">'+x[2]+'</span>'+(x[3]!==''?'<span class="sc">'+x[3]+'</span>':'')+'</button>').join('');};
-side.addEventListener('click',e=>{const b=e.target.closest('.sn');if(!b)return;view=b.dataset.v;lf={s:'',q:'',st:'',n:80};go();window.scrollTo({top:side.getBoundingClientRect().top+scrollY-12,behavior:'smooth'});});
+ side.innerHTML=[['dash','📊','Dashboard',''],['all','🗂','All flashcards',cards.length],['taken','✅','Taken',tk],['not','⏳','Not taken',nt]].map(x=>'<button class="sn'+(view===x[0]?' on':'')+'" data-v="'+x[0]+'"><span class="si">'+x[1]+'</span><span class="sl">'+x[2]+'</span>'+(x[3]!==''?'<span class="sc">'+x[3]+'</span>':'')+'</button>').join('')+'<button class="sn rst" id="rst"><span class="si">↺</span><span class="sl">Reset progress</span></button>';};
+side.addEventListener('click',e=>{if(e.target.closest('#rst')){resetUI();return;}const b=e.target.closest('.sn');if(!b)return;view=b.dataset.v;lf={s:'',q:'',st:'',n:80};go();window.scrollTo({top:side.getBoundingClientRect().top+scrollY-12,behavior:'smooth'});});
 const go=()=>{sideR();$('#vdash').classList.toggle('hide',view!=='dash');$('#vlist').classList.toggle('hide',view==='dash');if(view==='dash')render();else list();};
 const V=$('#vlist');
 const list=()=>{sideR();const f=view;const items=cards.filter(c=>fOK(c,f)&&(lf.s===''||topics[c.t].s===+lf.s)&&(!lf.st||statusOf(S(c.i))[1]===lf.st)&&(!lf.q||(topics[c.t].n+' '+c.c.join(' ')+' '+c.b.replace(/<[^>]+>/g,' ')).toLowerCase().includes(lf.q.toLowerCase())));
@@ -359,6 +369,19 @@ const list=()=>{sideR();const f=view;const items=cards.filter(c=>fOK(c,f)&&(lf.s
  $('#ls').onchange=e=>{lf.s=e.target.value;lf.n=80;list();};$('#lst').onchange=e=>{lf.st=e.target.value;lf.n=80;list();};
  const m=$('#lmore');if(m)m.onclick=()=>{lf.n+=80;list();};
  $('#lstudy').onclick=()=>{const sc={f};if(lf.s!=='')sc.s=+lf.s;start(sc,!build(sc).length);};};
+const resetUI=()=>{open();
+ P.innerHTML='<div class="fch"><h2>Reset progress</h2><button class="fcx" aria-label="Close">✕</button></div><div class="fcv"><p>This sets cards back to <b>new</b>: their ratings, due dates, Known and Mastered status are cleared. Your notes are not touched.</p>'+
+ '<label class="rsl">What to reset <select id="rsc"><option value="">All flashcards</option>'+secs.map((s,i)=>'<option value="'+i+'">'+esc(s.n)+' only</option>').join('')+'</select></label>'+
+ '<label class="rsl"><input type="checkbox" id="rsh"> Also clear streak and daily history</label>'+
+ '<div class="rsb"><button class="rsx" id="rsgo">Reset</button><button class="pill" id="rsno">Cancel</button></div><p id="rsmsg" class="rsm"></p></div>';
+ P.querySelector('.fcx').onclick=close;$('#rsno').onclick=close;
+ const sc=$('#rsc'),hh=$('#rsh'),gb=$('#rsgo');sc.onchange=()=>{hh.parentElement.classList.toggle('hide',sc.value!=='');hh.checked=false;arm=false;gb.textContent='Reset';gb.classList.remove('arm');};
+ let arm=false;
+ gb.onclick=()=>{const list=cards.filter(c=>sc.value===''||topics[c.t].s===+sc.value);const n=list.filter(c=>S(c.i)).length;
+  if(!arm){arm=true;gb.classList.add('arm');gb.textContent='Tap again to reset '+n+' card'+(n===1?'':'s');return;}
+  const now=Date.now();for(const c of list){if(st[c.i])put(c.i,[0,now]);}
+  if(hh.checked)for(const k in st)if(k.startsWith('fcd:'))put(k,[0,now]);
+  save();push(false);gb.disabled=true;$('#rsmsg').textContent='✓ Done. '+n+' card'+(n===1?'':'s')+' reset.';setTimeout(close,900);};};
 render();go();showConn();if(code)push(true);
 setInterval(()=>{pull();if(!M.classList.contains('on'))render();},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull();});
