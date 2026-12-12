@@ -9,6 +9,14 @@
 --purple:#5a00b0;--green:#00762a;--orange:#c24a00;--pink:#b0004a;--red:#c40000;--teal:#00695c;--yellow:#8a5a00;--grey:#333}
 html.dark{--bg:#0e0e10;--ink:#f4f4f4;--mut:#a9adb7;--card:#1b1c22;--soft:#16171c;--hair:#2c2e36;--shadow:0 1px 2px rgba(0,0,0,.4);
 --purple:#c9a2ff;--green:#6fe08f;--orange:#ffad6b;--pink:#ff8fbd;--red:#ff7b7b;--teal:#5fe0cf;--yellow:#ffd34d;--grey:#bdbdbd}
+html.sepia{--bg:#f3ead6;--ink:#3a2e1d;--mut:#6d5a3d;--card:#fbf6e9;--soft:#f1e6cc;--hair:#e4d6b6;--shadow:0 1px 2px rgba(80,60,20,.08),0 6px 20px rgba(80,60,20,.08);
+--purple:#5b2a8c;--green:#2f6b2f;--orange:#9a4a12;--pink:#9c2357;--red:#a3261d;--teal:#1f6158;--yellow:#7a5200;--grey:#6d5a3d}
+html.sepia a{color:#8a4b12}
+html.sepia .fcp,html.sepia .face{background:var(--card)}
+html.sepia .chip.cn{background:#e7ecf3}html.sepia .chip.cx{background:#ece3cf}html.sepia .chip.cw{background:#f6e2c8}html.sepia .chip.ck{background:#dfe9e1}html.sepia .chip.cm{background:#f6e7a8}
+html.sepia .sn.on{background:#3a2e1d;color:#ffe08a}html.sepia .sn.on .sc{background:#ffe08a;color:#3a2e1d}
+html.sepia .fcshow{background:#3a2e1d;color:#ffe08a}
+html.sepia .blank{background-color:rgba(214,170,60,.18)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;transition:background .3s,color .3s}
 a{color:#0b57d0}html.dark a{color:#8ab4ff}
@@ -231,8 +239,9 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 /* theme */
 const root=document.documentElement,mb=$('#mode');
-const setMode=m=>{root.classList.toggle('dark',m==='dark');mb.textContent=m==='dark'?'☀️ Light':'🌙 Dark';ls.set('obba-fc-mode',m);};
-setMode(ls.get('obba-fc-mode')||'light');mb.onclick=()=>setMode(root.classList.contains('dark')?'light':'dark');
+const MODES=['light','sepia','dark'],ML={light:'☀️ Light',sepia:'📜 Sepia',dark:'🌙 Dark'};
+const setMode=m=>{if(!MODES.includes(m))m='light';root.classList.toggle('dark',m==='dark');root.classList.toggle('sepia',m==='sepia');mb.textContent=ML[m];mb.title='Reading mode: '+m+' (tap to switch)';mb.dataset.m=m;ls.set('obba-fc-mode',m);};
+setMode(ls.get('obba-fc-mode')||'light');mb.onclick=()=>setMode(MODES[(MODES.indexOf(mb.dataset.m)+1)%3]);
 if(location.protocol==='file:')$('#notes').href='OBBA-notes.html';
 /* store */
 const KEY='obba-fc',SK='obba-sync';
