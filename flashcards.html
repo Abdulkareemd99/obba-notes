@@ -396,4 +396,45 @@ setInterval(()=>{pull();if(!M.classList.contains('on'))render();},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull();});
 })();
 </script>
+<!--RAIL--><style>
+.rail{position:fixed;z-index:70;display:flex;gap:8px}
+.rb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:16px;background:transparent;color:#fff;font:700 11px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;text-align:center;line-height:1.15;transition:background .2s,transform .15s,color .2s;position:relative}
+.rb svg{width:24px;height:24px;flex:none}
+.rb:hover{background:rgba(255,255,255,.12)}.rb:active{transform:scale(.94)}
+.rb.on{background:#ffe600;color:#000}
+.rb.toc{display:none}
+@media(min-width:1100px){
+ body{padding-left:84px}
+ .rail{left:12px;top:50%;transform:translateY(-50%);flex-direction:column;padding:10px 8px;border-radius:24px;background:radial-gradient(140% 120% at 0% 0%,#3b3b3b,#000 70%);box-shadow:0 16px 40px rgba(0,0,0,.28);animation:railin .6s cubic-bezier(.2,.8,.2,1)}
+ .rb{width:66px;height:66px}
+ .rail .sp2{height:1px;background:rgba(255,255,255,.15);margin:2px 8px}
+}
+@keyframes railin{from{opacity:0;transform:translate(-20px,-50%)}to{opacity:1;transform:translateY(-50%)}}
+@media(max-width:1099px){
+ .fab{display:none!important}
+ .rail{left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));padding:6px;border-radius:999px;background:#000;box-shadow:0 12px 30px rgba(0,0,0,.3);animation:railup .5s cubic-bezier(.2,.8,.2,1)}
+ .rb{flex-direction:row;gap:8px;height:46px;padding:0 16px;border-radius:999px;font-size:14px;white-space:nowrap}
+ .rb svg{width:20px;height:20px}
+ .rb.toc{display:flex;padding:0 14px}.rb.toc span{display:none}
+ .rail .sp2{display:none}
+ body{padding-bottom:78px}
+}
+@keyframes railup{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translateX(-50%)}}
+</style><script>{
+const ACT='cards';
+const loc=location.protocol==='file:'?'file':/github\.io$/.test(location.hostname)?'gh':'other';
+const GH='https://abdulkareemd99.github.io/obba-notes/';
+const U={notes:loc==='file'?'OBBA-notes.html':loc==='gh'?'./':GH,cards:loc==='file'?'OBBA-flashcards.html':loc==='gh'?'flashcards.html':GH+'flashcards.html'};
+const ext=k=>loc==='other'&&k!==ACT?' target="_blank" rel="noopener"':'';
+const IN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5"/><path d="M9 8h7M9 12h5"/></svg>';
+const IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="7" width="14" height="13" rx="2.5"/><path d="M7 7V5.5A2.5 2.5 0 0 1 9.5 3h9A2.5 2.5 0 0 1 21 5.5v9a2.5 2.5 0 0 1-2.5 2.5H17"/></svg>';
+const IT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>';
+const r=document.createElement('nav');r.className='rail';r.setAttribute('aria-label','OBBA navigation');
+const a=(k,ic,l)=>'<a class="rb'+(ACT===k?' on':'')+'" href="'+(ACT===k?'#':U[k])+'"'+ext(k)+(ACT===k?' aria-current="page"':'')+' data-k="'+k+'">'+ic+'<span>'+l+'</span></a>';
+r.innerHTML=a('notes',IN,'OBBA notes')+'<div class="sp2"></div>'+a('cards',IC,'Flashcards')+(document.querySelector('.fab')?'<button type="button" class="rb toc" title="Contents">'+IT+'<span>Contents</span></button>':'');
+document.body.append(r);
+r.addEventListener('click',e=>{const x=e.target.closest('.rb');if(!x)return;
+ if(x.classList.contains('toc')){const f=document.querySelector('.fab');if(f)f.click();return;}
+ if(x.dataset.k===ACT){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});}});
+}</script>
 </body></html>
