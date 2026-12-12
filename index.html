@@ -1037,7 +1037,49 @@ let sv=null;try{sv=localStorage.getItem('obba-space')}catch(e){}ss(sv==='c');sb.
 /* tick pop */
 document.addEventListener('change',e=>{const cb=e.target;if(!cb.matches||!cb.matches('.rd')||!cb.checked)return;cb.classList.remove('pop');void cb.offsetWidth;cb.classList.add('pop');
  const r=cb.getBoundingClientRect();const f=document.createElement('div');f.className='tickfx';f.textContent='✓';f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top-6)+'px';document.body.append(f);setTimeout(()=>f.remove(),850);});
-}</script><!--RAIL--><style>
+}</script><!--TOCC--><style>
+@media(min-width:1100px){
+ details.toc>summary{pointer-events:auto!important;cursor:pointer;display:flex;align-items:center;gap:8px;list-style:none;padding:4px 6px;border-radius:10px;transition:background .2s}
+ details.toc>summary::-webkit-details-marker{display:none}
+ details.toc>summary::before{content:"";width:8px;height:8px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);transition:transform .3s ease;margin:0 4px 3px 2px}
+ details.toc:not([open])>summary::before{transform:rotate(-45deg);margin-bottom:0}
+ details.toc>summary:hover{background:var(--soft,#f2f2f2)}
+ html.toc-min .wrap{grid-template-columns:170px minmax(0,1fr)!important}
+ html.toc-min details.toc{padding:10px 12px!important}
+}
+.tocsec{position:relative}
+.tocsec .tg{position:absolute;left:-4px;top:2px;width:22px;height:22px;border:0;border-radius:6px;background:transparent;color:var(--c);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:background .2s}
+.tocsec .tg:hover{background:var(--soft,#f2f2f2)}
+.tocsec .tg::before{content:"";width:7px;height:7px;border-right:2.2px solid currentColor;border-bottom:2.2px solid currentColor;transform:rotate(45deg);transition:transform .3s ease;margin-bottom:3px}
+.tocsec.fold .tg::before{transform:rotate(-45deg);margin:0 2px 0 0}
+.tocsec>.toch{margin-left:20px}
+.tocsec>ul{overflow:hidden;transition:max-height .35s cubic-bezier(.2,.7,.2,1),opacity .3s ease,margin .3s ease}
+.tocsec.fold>ul{max-height:0!important;opacity:0;margin-top:0;margin-bottom:4px}
+.tocx{display:flex;gap:6px;margin:6px 0 8px}
+.tocx button{border:1px solid var(--hair,#ddd);background:transparent;color:var(--mut);border-radius:999px;font:700 12px Inter,sans-serif;padding:4px 10px;cursor:pointer;transition:background .2s}
+.tocx button:hover{background:var(--soft,#f2f2f2)}
+</style><script>{
+const toc=document.querySelector('details.toc');if(toc){
+const wide=matchMedia('(min-width:1100px)');const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const paintMin=()=>document.documentElement.classList.toggle('toc-min',wide.matches&&!toc.open);
+if(wide.matches&&ls.get('obba-toc-open')==='0')toc.open=false;paintMin();
+toc.addEventListener('toggle',()=>{if(wide.matches){ls.set('obba-toc-open',toc.open?'1':'0');}paintMin();});
+wide.addEventListener?wide.addEventListener('change',paintMin):wide.addListener(paintMin);
+const secs=[...toc.querySelectorAll('.tocsec')];
+let st={};try{st=JSON.parse(ls.get('obba-toc-fold')||'{}')||{}}catch(e){}
+const setH=s=>{const u=s.querySelector(':scope>ul');if(u)u.style.maxHeight=u.scrollHeight+'px';};
+for(const s of secs){const h=s.querySelector('.toch');if(!h)continue;const id=h.getAttribute('href');
+ const b=document.createElement('button');b.type='button';b.className='tg';b.setAttribute('aria-label','Show or hide topics');s.prepend(b);
+ setH(s);if(st[id]===1)s.classList.add('fold');
+ b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setH(s);s.classList.toggle('fold');st[id]=s.classList.contains('fold')?1:0;ls.set('obba-toc-fold',JSON.stringify(st));});}
+const x=document.createElement('div');x.className='tocx';x.innerHTML='<button type="button" data-a="0">Expand all</button><button type="button" data-a="1">Collapse all</button>';
+const grid=toc.querySelector('.tocgrid');if(grid)grid.before(x);
+x.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.a==='1';for(const s of secs){setH(s);s.classList.toggle('fold',f);const h=s.querySelector('.toch');if(h)st[h.getAttribute('href')]=f?1:0;}ls.set('obba-toc-fold',JSON.stringify(st));});
+/* keep the current topic's group open */
+new MutationObserver(ms=>{for(const m of ms){const a=m.target;if(a.classList&&a.classList.contains('cur')){const s=a.closest('.tocsec');if(s&&s.classList.contains('fold')){setH(s);s.classList.remove('fold');}}}}).observe(toc,{subtree:true,attributes:true,attributeFilter:['class']});
+addEventListener('resize',()=>secs.forEach(setH));
+}}</script>
+<!--RAIL--><style>
 .rail{position:fixed;z-index:70;display:flex;gap:8px}
 .rb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:16px;background:transparent;color:#fff;font:700 11px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;text-align:center;line-height:1.15;transition:background .2s,transform .15s,color .2s;position:relative}
 .rb svg{width:24px;height:24px;flex:none}
