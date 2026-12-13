@@ -848,7 +848,7 @@ b.addEventListener('click',()=>set(M[(M.indexOf(b.dataset.m)+1)%3]));
 for(const t of document.querySelectorAll('table.stack')){const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());
  for(const r of t.querySelectorAll('tbody tr')){let i=0;for(const c of r.cells){c.dataset.l=h[i]||'';i+=c.colSpan||1;}}}
 const toc=document.querySelector('details.toc'),mq=matchMedia('(min-width:1100px)');
-const fit=()=>{if(mq.matches)toc.open=true;};fit();mq.addEventListener?mq.addEventListener('change',fit):mq.addListener(fit);
+const fit=()=>{if(mq.matches){let v=null;try{v=localStorage.getItem('obba-toc-open2')}catch(e){}toc.open=v==='1';}};fit();mq.addEventListener?mq.addEventListener('change',fit):mq.addListener(fit);
 }</script><script>{
 const SB='https://fmpbfczvkdmkissaeads.supabase.co',AK='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZtcGJmY3p2a2Rta2lzc2FlYWRzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5OTQ4NzgsImV4cCI6MjExMjU3MDg3OH0.ZKAHdZtoL6MVOPRBlHP7ZeHVD52B5TJYJx5dpuUrxqQ';
 const KEY='obba-read2',SK='obba-sync';
@@ -1131,7 +1131,37 @@ let sv=null;try{sv=localStorage.getItem('obba-space')}catch(e){}ss(sv==='c');sb.
 /* tick pop */
 document.addEventListener('change',e=>{const cb=e.target;if(!cb.matches||!cb.matches('.rd')||!cb.checked)return;cb.classList.remove('pop');void cb.offsetWidth;cb.classList.add('pop');
  const r=cb.getBoundingClientRect();const f=document.createElement('div');f.className='tickfx';f.textContent='✓';f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top-6)+'px';document.body.append(f);setTimeout(()=>f.remove(),850);});
-}</script><!--MOB--><style>
+}</script><!--SECF--><style>
+section.sec>h2{cursor:pointer;position:relative;padding-right:44px;user-select:none}
+section.sec>h2::after{content:"";position:absolute;right:14px;top:50%;width:11px;height:11px;margin-top:-9px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg);transition:transform .3s ease;opacity:.7}
+section.sec.fold>h2::after{transform:rotate(-45deg);margin-top:-6px}
+section.sec.fold>.secb{display:none}
+html.searching section.sec.fold>.secb{display:block}
+section.sec>h2,details.topic,details.topic h3{scroll-margin-top:16px}
+@media(min-width:601px){section.sec>h2,details.topic,details.topic h3{scroll-margin-top:200px!important}}
+.secb{animation:secin .35s ease}
+@keyframes secin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+</style><script>{
+const K='obba-sec-open';let o={};try{o=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
+const sv=()=>{try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}};
+const secs=[...document.querySelectorAll('main section.sec')];
+for(const s of secs){const h=s.querySelector(':scope>h2');if(!h)continue;const b=document.createElement('div');b.className='secb';
+ let n=h.nextSibling;while(n&&n.classList&&n.classList.contains('sp'))n=n.nextSibling;
+ while(n){const x=n.nextSibling;b.append(n);n=x;}s.append(b);
+ if(!o[s.id])s.classList.add('fold');
+ h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-expanded',String(!s.classList.contains('fold')));
+ const tg=()=>{s.classList.toggle('fold');const op=!s.classList.contains('fold');o[s.id]=op?1:0;if(!op)delete o[s.id];sv();h.setAttribute('aria-expanded',String(op));};
+ h.addEventListener('click',e=>{if(e.target.closest('a,input,button'))return;tg();});
+ h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg();}});}
+const reveal=id=>{if(!id)return;const el=document.getElementById(id);if(!el)return;const s=el.closest('section.sec');if(s&&s.classList.contains('fold')){s.classList.remove('fold');o[s.id]=1;sv();const h=s.querySelector(':scope>h2');if(h)h.setAttribute('aria-expanded','true');}};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href*="#"]');if(!a)return;const u=a.getAttribute('href');const i=u.indexOf('#');if(i<0)return;try{reveal(decodeURIComponent(u.slice(i+1)));}catch(x){}},true);
+addEventListener('hashchange',()=>reveal(decodeURIComponent(location.hash.slice(1))),true);
+if(location.hash){reveal(decodeURIComponent(location.hash.slice(1)));const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el){const d=el.closest('details');if(d)d.open=true;setTimeout(()=>el.scrollIntoView(),50);}}
+const all=f=>{for(const s of secs){s.classList.toggle('fold',f);if(f)delete o[s.id];else o[s.id]=1;const h=s.querySelector(':scope>h2');if(h)h.setAttribute('aria-expanded',String(!f));}sv();};
+const ex=document.getElementById('ex'),co=document.getElementById('co');if(ex)ex.addEventListener('click',()=>all(false));if(co)co.addEventListener('click',()=>all(true));
+const q=document.getElementById('q');if(q){const f=()=>document.documentElement.classList.toggle('searching',!!q.value.trim());q.addEventListener('input',f);f();}
+}</script>
+<!--MOB--><style>
 @media(min-width:1100px){
  html.toc-min .wrap{grid-template-columns:minmax(0,1fr)!important;max-width:1000px!important}
  html.toc-min details.toc{grid-column:1/-1!important;grid-row:auto!important;position:static!important;max-height:none!important;margin-top:16px!important}
@@ -1183,21 +1213,19 @@ document.addEventListener('change',e=>{const cb=e.target;if(!cb.matches||!cb.mat
 const toc=document.querySelector('details.toc');if(toc){
 const wide=matchMedia('(min-width:1100px)');const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const paintMin=()=>document.documentElement.classList.toggle('toc-min',wide.matches&&!toc.open);
-if(wide.matches&&ls.get('obba-toc-open')==='0')toc.open=false;paintMin();
-toc.addEventListener('toggle',()=>{if(wide.matches){ls.set('obba-toc-open',toc.open?'1':'0');}paintMin();});
+if(wide.matches)toc.open=ls.get('obba-toc-open2')==='1';paintMin();
+toc.addEventListener('toggle',()=>{if(wide.matches){ls.set('obba-toc-open2',toc.open?'1':'0');}paintMin();});
 wide.addEventListener?wide.addEventListener('change',paintMin):wide.addListener(paintMin);
 const secs=[...toc.querySelectorAll('.tocsec')];
-let st={};try{st=JSON.parse(ls.get('obba-toc-fold')||'{}')||{}}catch(e){}
+let st={};try{st=JSON.parse(ls.get('obba-toc-fold2')||'{}')||{}}catch(e){}
 const setH=s=>{const u=s.querySelector(':scope>ul');if(u)u.style.maxHeight=u.scrollHeight+'px';};
 for(const s of secs){const h=s.querySelector('.toch');if(!h)continue;const id=h.getAttribute('href');
  const b=document.createElement('button');b.type='button';b.className='tg';b.setAttribute('aria-label','Show or hide topics');s.prepend(b);
- setH(s);if(st[id]===1)s.classList.add('fold');
- b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setH(s);s.classList.toggle('fold');st[id]=s.classList.contains('fold')?1:0;ls.set('obba-toc-fold',JSON.stringify(st));});}
+ setH(s);if(st[id]!==0)s.classList.add('fold');
+ b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setH(s);s.classList.toggle('fold');st[id]=s.classList.contains('fold')?1:0;ls.set('obba-toc-fold2',JSON.stringify(st));});}
 const x=document.createElement('div');x.className='tocx';x.innerHTML='<button type="button" data-a="0">Expand all</button><button type="button" data-a="1">Collapse all</button>';
 const grid=toc.querySelector('.tocgrid');if(grid)grid.before(x);
-x.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.a==='1';for(const s of secs){setH(s);s.classList.toggle('fold',f);const h=s.querySelector('.toch');if(h)st[h.getAttribute('href')]=f?1:0;}ls.set('obba-toc-fold',JSON.stringify(st));});
-/* keep the current topic's group open */
-new MutationObserver(ms=>{for(const m of ms){const a=m.target;if(a.classList&&a.classList.contains('cur')){const s=a.closest('.tocsec');if(s&&s.classList.contains('fold')){setH(s);s.classList.remove('fold');}}}}).observe(toc,{subtree:true,attributes:true,attributeFilter:['class']});
+x.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.a==='1';for(const s of secs){setH(s);s.classList.toggle('fold',f);const h=s.querySelector('.toch');if(h)st[h.getAttribute('href')]=f?1:0;}ls.set('obba-toc-fold2',JSON.stringify(st));});
 addEventListener('resize',()=>secs.forEach(setH));
 }}</script>
 <!--RAIL--><style>
