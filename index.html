@@ -1039,7 +1039,7 @@ const byKey={};for(const p of blocks)if(!byKey[p._k])byKey[p._k]=p;
 const addUl=t=>{let u=t.querySelector('.tb>ul.ed-new');if(!u){u=document.createElement('ul');u.className='ed-new';const b=t.querySelector('.tb>.edadd');t.querySelector('.tb').insertBefore(u,b||null);}return u;};
 const mkNew=(t,k)=>{const li=document.createElement('li');const p=document.createElement('p');p._t=t.dataset.id;p._k=k;p._o='';p._new=1;li.append(p);addUl(t).append(li);byKey[k]=p;wire(p);return p;};
 const mark=p=>{const v=S.st[p._k];const on=!!(v&&v[0]&&v[2]);p.classList.toggle('ed-on',on&&!p._new);
- const del=on&&v[2].h==='';p.classList.toggle('ed-del',del&&!p._new);const li=p.closest('li');const hid=del||(p._new&&!on);if(li&&!li.querySelector(':scope>ul,:scope>ol'))li.classList.toggle('ed-hide',hid);else p.classList.toggle('ed-hidep',hid);
+ const del=on&&v[2].h==='';p.classList.toggle('ed-del',del&&!p._new);const li=p.closest('li');const hid=!!(del||(p._new&&!on));if(li&&!li.querySelector(':scope>ul,:scope>ol'))li.classList.toggle('ed-hide',hid);else p.classList.toggle('ed-hidep',hid);
  let r=p.parentNode.querySelector(':scope>.edrv');if(on&&!p._new){if(!r){r=document.createElement('button');r.type='button';r.className='edrv';r.textContent='↺ Undo edit';r.contentEditable='false';
   r.addEventListener('click',e=>{e.preventDefault();S.put(p._k,[0,Date.now(),null]);p.innerHTML=p._o;mark(p);});p.after(r);}}else if(r)r.remove();};
 const apply=()=>{const all=S.st;
